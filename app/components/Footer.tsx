@@ -2,9 +2,6 @@
 import Link from "next/link";
 import {
   Disc3,
-  Landmark,
-  Film,
-  Star,
   Mail,
   ArrowRight,
 } from "lucide-react";
@@ -13,16 +10,17 @@ const collaborators = [
   {
     image: "/images/ugr.png",
     title: "Universidad de Granada",
+    description: "Investigación y cultura",
   },
   {
-    image: "/images/facultad-ccee.svg",
-    title: "Facultad colaboradora",
-    description: "Facultad de Ciencias Económicas y Empresariales",
+    image: "/images/facultad.svg",
+    title: "Facultad de Ciencias Económicas y Empresariales",
+    description: "Universidad de Granada",
   },
   {
-    image: "/images/granada-2031.svg",
-    title: "Candidata a la Capital Europea de la Cultura 2031",
-    description: "Apoyo a la cultura y al espacio público",
+    image: "/images/granada.png",
+    title: "Granada 2031",
+    description: "Candidatura a Capital Europea de la Cultura",
   },
 ];
 
@@ -30,55 +28,55 @@ export default function Footer() {
   return (
     <footer className="w-full bg-[#F8F3E8] text-[#1D1C15]">
 
-{/* INSTITUCIONES VINCULADAS AL PROYECTO */}
-<div className="border-b border-[#E7E2D7] bg-[#F2EDE2]">
-  <div className="mx-auto flex max-w-[1440px] flex-col gap-5 px-4 py-7 sm:px-6 lg:flex-row lg:items-center lg:gap-8 lg:px-10">
+      {/* INSTITUCIONES VINCULADAS AL PROYECTO */}
+      <div className="border-b border-[#E7E2D7] bg-[#F2EDE2]">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-5 px-4 py-7 sm:px-6 lg:flex-row lg:items-center lg:gap-8 lg:px-10">
 
-    <h2 className="shrink-0 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[#805603]">
-      Instituciones vinculadas al proyecto
-    </h2>
+          <h2 className="shrink-0 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[#805603]">
+            Instituciones vinculadas al proyecto
+          </h2>
 
-    <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-3">
-      {collaborators.map((item) => {
-        const isFeatured =
-          item.image.includes("ugr") ||
-          item.image.includes("granada-2031");
+          <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-3">
+            {collaborators.map((item) => {
+              const isFeatured =
+                item.image.includes("ugr") ||
+                item.image.includes("granada-2031");
 
-        return (
-          <div
-            key={item.title}
-            className="flex min-h-[100px] items-center gap-4 rounded bg-[#FEF9EE] p-3 shadow-[0_1px_4px_rgba(0,0,0,0.02)]"
-          >
-            <div
-              className={`flex shrink-0 items-center justify-center ${
-                isFeatured ? "h-16 w-24" : "h-12 w-16"
-              }`}
-            >
-              <img
-                src={item.image}
-                alt={`Logo de ${item.title}`}
-                className="h-full w-full object-contain"
-              />
-            </div>
+              return (
+                <div
+                  key={item.title}
+                  className="flex min-h-[100px] items-center gap-4 rounded bg-[#FEF9EE] p-3 shadow-[0_1px_4px_rgba(0,0,0,0.02)]"
+                >
+                  <div
+                    className={`flex shrink-0 items-center justify-center ${
+                      isFeatured ? "h-16 w-24" : "h-12 w-16"
+                    }`}
+                  >
+                    <img
+                      src={item.image}
+                      alt={`Logo de ${item.title}`}
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
 
-            <div className="min-w-0">
-              <p className="font-sans text-xs font-semibold leading-tight text-[#1D1C15]">
-                {item.title}
-              </p>
+                  <div className="min-w-0">
+                    <p className="font-sans text-xs font-semibold leading-tight text-[#1D1C15]">
+                      {item.title}
+                    </p>
 
-              {item.description && (
-                <p className="mt-1 font-sans text-[10px] leading-snug text-[#564240]">
-                  {item.description}
-                </p>
-              )}
-            </div>
+                    {item.description && (
+                      <p className="mt-1 font-sans text-[10px] leading-snug text-[#564240]">
+                        {item.description}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
           </div>
-        );
-      })}
-    </div>
 
-  </div>
-</div>
+        </div>
+      </div>
 
       {/* CONTENIDO PRINCIPAL */}
       <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
@@ -100,7 +98,7 @@ export default function Footer() {
               </span>
 
               <span className="font-serif text-lg text-[#500606]">
-                Ama tu 
+                Ama tu barrio, recuerda tu cine
               </span>
             </Link>
 
@@ -118,11 +116,12 @@ export default function Footer() {
           {/* CONTACTO */}
           <div className="flex flex-col gap-4 lg:col-span-4">
             <h3 className="font-sans text-[11px] font-bold uppercase tracking-[0.14em] text-[#1D1C15]">
-              Canales de contacto
+              Contacto y redes
             </h3>
 
-            <Link
-              href="/contacto"
+            {/* Contacto */}
+            <a
+              href="mailto:cinecuatrotercios@gmail.com"
               className="group flex items-center justify-between gap-3 rounded bg-[#FEF9EE] p-4 transition-colors hover:bg-[#EDE8DD]"
             >
               <span className="flex items-center gap-3">
@@ -137,7 +136,49 @@ export default function Footer() {
                 size={17}
                 className="text-[#564240] transition-transform group-hover:translate-x-1 group-hover:text-[#6E1D19]"
               />
-            </Link>
+            </a>
+
+            {/* Instagram */}
+            <a
+              href="https://www.instagram.com/cine4tercios?cplk=b2JlMzZsM2lhNjkx"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between gap-3 rounded bg-[#FEF9EE] p-4 transition-colors hover:bg-[#EDE8DD]"
+            >
+              <span className="flex items-center gap-3">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="shrink-0 text-[#6E1D19]"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle
+                    cx="17.5"
+                    cy="6.5"
+                    r="0.8"
+                    fill="currentColor"
+                    stroke="none"
+                  />
+                </svg>
+
+                <span className="font-sans text-sm text-[#1D1C15]">
+                  Síguenos en Instagram
+                </span>
+              </span>
+
+              <ArrowRight
+                size={17}
+                className="text-[#564240] transition-transform group-hover:translate-x-1 group-hover:text-[#6E1D19]"
+              />
+            </a>
 
             <p className="font-sans text-xs leading-6 text-[#564240]">
               Para colaboraciones, propuestas de proyección, recuperación de
@@ -190,7 +231,7 @@ export default function Footer() {
         <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-3 px-4 py-4 sm:px-6 md:flex-row lg:px-10">
 
           <p className="font-sans text-[10px] text-[#564240]">
-            © {new Date().getFullYear()} El Cine Vuelve a la Calle. Todos los
+            © {new Date().getFullYear()} Cine 4:3. Todos los
             derechos reservados.
           </p>
 

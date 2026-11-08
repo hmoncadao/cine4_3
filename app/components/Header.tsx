@@ -43,9 +43,13 @@ export default function Header() {
             aria-label="Cine 4:3, inicio"
             className="group flex min-w-0 items-center gap-3"
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EDE8DD] text-[#500606] transition-colors group-hover:bg-[#6E1D19] group-hover:text-[#FEF9EE]">
-              <Disc3 size={23} strokeWidth={1.5} />
-            </span>
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#EDE8DD] transition-colors">
+          <img
+            src="/images/logo.svg"
+            alt="Logo de Cine 4:3"
+            className="h-full w-full scale-110 object-contain"
+          />
+        </span>
 
             <span className="flex min-w-0 flex-col">
               <span className="font-serif font-bold text-base leading-tight tracking-tight text-[#500606] sm:text-xl">

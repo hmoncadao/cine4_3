@@ -4,7 +4,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 
 export const metadata: Metadata = {
-  title: "El Cine Vuelve a la Calle",
+  title: "Cine 4:3",
   description: "Revivir el barrio a través del cine",
 };
 
