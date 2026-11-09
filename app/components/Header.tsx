@@ -27,12 +27,8 @@ export default function Header() {
         <div className="mx-auto flex h-7 max-w-[1440px] items-center justify-between px-4 sm:px-6 lg:px-10">
           <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#F6BD67] sm:text-[11px]">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#F6BD67]" />
-            <span>En cartelera · Proyecciones y memoria cinematográfica</span>
+            <span>Nueva cartelera disponible cada semana</span>
           </div>
-
-          <span className="hidden font-mono text-[10px] tracking-widest text-[#CFC4BE] sm:block">
-            35MM · 16MM
-          </span>
         </div>
       </div>
 

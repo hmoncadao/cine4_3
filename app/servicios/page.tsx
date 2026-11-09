@@ -368,23 +368,6 @@ export default function ServiciosPage() {
             })}
             
           </div>
-
-          
-          
-{/* BOTÓN GENERAL DE CONTACTO: DEBAJO DE LAS TRES TARJETAS */}
-          <div className="mt-9 flex justify-center">
-            <Link
-              href="/contacto"
-              className="group inline-flex min-w-[280px] items-center justify-between gap-8 bg-[#500606] px-8 py-5 text-left text-[11px] font-semibold uppercase tracking-[0.15em] text-white transition-all duration-300 hover:bg-[#6E1D19]"
-            >
-              ¿Te interesa? ¡CONTACTA!
-              <ArrowRight
-                size={18}
-                className="shrink-0 transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </Link>
-          </div>
-
         </div>
 
       </section>

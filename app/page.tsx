@@ -358,7 +358,7 @@ export default function Home() {
               </p>
 
               <Link
-                href="/contacto"
+                href="/compartir-recuerdos"
                 className="mt-8 inline-flex w-full items-center justify-center gap-3 rounded bg-[#F6BD67] px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#2A2420] transition-colors hover:bg-[#FEF9EE]"
               >
                 Compartir un recuerdo

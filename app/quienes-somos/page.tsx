@@ -131,6 +131,182 @@ export default function QuienesSomosPage() {
         </div>
       </section>
 
+      {/* EQUIPO */}
+      <section className="bg-[#F2EDE2] px-6 py-20 md:px-12 md:py-28">
+        <div className="mx-auto max-w-7xl">
+
+          {/* ENCABEZADO */}
+          <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#805603]">
+                Quiénes somos
+              </span>
+
+              <h2 className="mt-4 max-w-2xl font-serif text-4xl leading-tight text-[#500606] md:text-5xl">
+                Las personas detrás
+                <br />
+                <span className="italic">de Cine 4:3.</span>
+              </h2>
+            </div>
+
+            <p className="max-w-md text-sm leading-7 text-[#564240]">
+              Un equipo unido por el interés en el cine, la cultura y la memoria
+              de nuestros barrios. Cinco miradas que trabajan para devolver
+              protagonismo a las salas y a sus historias.
+            </p>
+          </div>
+
+          {/* TARJETAS DEL EQUIPO */}
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+            {/* INTEGRANTE 01 */}
+            <article className="group flex min-h-[300px] flex-col border border-[#E4D9C8] bg-[#FEF9EE] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#805603] md:p-8">
+
+              <div className="mb-10 flex items-start justify-between">
+                <span className="font-serif text-5xl italic text-[#DCCFBE] transition-colors group-hover:text-[#805603]">
+                  01
+                </span>
+
+                <span className="h-9 w-9 rounded-full border border-[#DCCFBE] transition-colors group-hover:border-[#805603]" />
+              </div>
+
+              <div className="mt-auto">
+                <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#805603]">
+                  Coordinación
+                </span>
+
+                <h3 className="mt-3 font-serif text-2xl text-[#500606]">
+                  Yeray Sierra Guerrero
+                </h3>
+
+                <p className="mt-3 text-sm leading-6 text-[#564240]">
+                  Descripción breve sobre su papel dentro del proyecto y sus
+                  principales responsabilidades.
+                </p>
+              </div>
+            </article>
+
+            {/* INTEGRANTE 02 */}
+            <article className="group flex min-h-[300px] flex-col border border-[#E4D9C8] bg-[#FEF9EE] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#805603] md:p-8">
+
+              <div className="mb-10 flex items-start justify-between">
+                <span className="font-serif text-5xl italic text-[#DCCFBE] transition-colors group-hover:text-[#805603]">
+                  02
+                </span>
+
+                <span className="h-9 w-9 rounded-full border border-[#DCCFBE] transition-colors group-hover:border-[#805603]" />
+              </div>
+
+              <div className="mt-auto">
+                <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#805603]">
+                  Investigación
+                </span>
+
+                <h3 className="mt-3 font-serif text-2xl text-[#500606]">
+                  Ángel Romero Capitán 
+                </h3>
+
+                <p className="mt-3 text-sm leading-6 text-[#564240]">
+                  Descripción breve sobre su papel dentro del proyecto y sus
+                  principales responsabilidades.
+                </p>
+              </div>
+            </article>
+
+            {/* INTEGRANTE 03 */}
+            <article className="group flex min-h-[300px] flex-col border border-[#E4D9C8] bg-[#FEF9EE] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#805603] md:p-8">
+
+              <div className="mb-10 flex items-start justify-between">
+                <span className="font-serif text-5xl italic text-[#DCCFBE] transition-colors group-hover:text-[#805603]">
+                  03
+                </span>
+
+                <span className="h-9 w-9 rounded-full border border-[#DCCFBE] transition-colors group-hover:border-[#805603]" />
+              </div>
+
+              <div className="mt-auto">
+                <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#805603]">
+                  Comunicación
+                </span>
+
+                <h3 className="mt-3 font-serif text-2xl text-[#500606]">
+                  Isaac Sánchez Cañadas
+                </h3>
+
+                <p className="mt-3 text-sm leading-6 text-[#564240]">
+                  Descripción breve sobre su papel dentro del proyecto y sus
+                  principales responsabilidades.
+                </p>
+              </div>
+            </article>
+
+            {/* INTEGRANTE 04 */}
+            <article className="group flex min-h-[300px] flex-col border border-[#E4D9C8] bg-[#FEF9EE] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#805603] md:p-8">
+
+              <div className="mb-10 flex items-start justify-between">
+                <span className="font-serif text-5xl italic text-[#DCCFBE] transition-colors group-hover:text-[#805603]">
+                  04
+                </span>
+
+                <span className="h-9 w-9 rounded-full border border-[#DCCFBE] transition-colors group-hover:border-[#805603]" />
+              </div>
+
+              <div className="mt-auto">
+                <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#805603]">
+                  Diseño y creatividad
+                </span>
+
+                <h3 className="mt-3 font-serif text-2xl text-[#500606]">
+                  Yeray Sierra Guerrero
+                </h3>
+
+                <p className="mt-3 text-sm leading-6 text-[#564240]">
+                  Descripción breve sobre su papel dentro del proyecto y sus
+                  principales responsabilidades.
+                </p>
+              </div>
+            </article>
+
+            {/* INTEGRANTE 05 */}
+            <article className="group flex min-h-[300px] flex-col border border-[#E4D9C8] bg-[#FEF9EE] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#805603] md:p-8">
+
+              <div className="mb-10 flex items-start justify-between">
+                <span className="font-serif text-5xl italic text-[#DCCFBE] transition-colors group-hover:text-[#805603]">
+                  05
+                </span>
+
+                <span className="h-9 w-9 rounded-full border border-[#DCCFBE] transition-colors group-hover:border-[#805603]" />
+              </div>
+
+              <div className="mt-auto">
+                <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#805603]">
+                  Producción y gestión
+                </span>
+
+                <h3 className="mt-3 font-serif text-2xl text-[#500606]">
+                  Karla Sierra Santamaria
+                </h3>
+
+                <p className="mt-3 text-sm leading-6 text-[#564240]">
+                  Descripción breve sobre su papel dentro del proyecto y sus
+                  principales responsabilidades.
+                </p>
+              </div>
+            </article>
+
+          </div>
+
+          {/* CIERRE */}
+          <div className="mt-12 border-t border-[#DCCFBE] pt-8">
+            <p className="font-serif text-xl italic text-[#500606]">
+              Cinco personas, una misma pasión: mantener viva la memoria del cine.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+
       {/* IMAGEN Y MEMORIA */}
       <section className="bg-[#F8F3E8] px-6 py-20 md:px-12 md:py-28">
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12">
@@ -271,106 +447,6 @@ export default function QuienesSomosPage() {
                 </p>
               </div>
             </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* MATERIA Y TÉCNICA */}
-      <section className="bg-[#F2EDE2] px-6 py-20 md:px-12 md:py-28">
-        <div className="mx-auto max-w-7xl">
-
-          <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#805603]">
-                Cultura y patrimonio
-              </span>
-
-              <h2 className="mt-4 max-w-2xl font-serif text-4xl leading-tight text-[#500606] md:text-5xl">
-                La materia, la imagen
-                <br />
-                <span className="italic">y la experiencia.</span>
-              </h2>
-            </div>
-
-            <p className="max-w-md text-sm leading-7 text-[#564240]">
-              El cine es también un conjunto de objetos, técnicas y
-              conocimientos que merece la pena conservar y transmitir.
-            </p>
-          </div>
-
-          <div className="grid gap-7 md:grid-cols-2">
-
-            <article className="flex flex-col bg-[#FEF9EE]">
-              <div className="relative aspect-[16/9] overflow-hidden bg-[#2A2420]">
-                <img
-                  src="/images/portada-cine.jpg"
-                  alt="Imagen relacionada con la proyección cinematográfica"
-                  className="h-full w-full object-cover"
-                />
-
-                <span className="absolute left-5 top-5 bg-[#500606] px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-white">
-                  Imagen y técnica
-                </span>
-              </div>
-
-              <div className="flex flex-1 flex-col p-7 md:p-9">
-                <div className="mb-4 flex items-center gap-3 text-[#805603]">
-                  <Projector size={19} />
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">
-                    Cultura cinematográfica
-                  </span>
-                </div>
-
-                <h3 className="font-serif text-2xl text-[#500606] md:text-3xl">
-                  La magia de proyectar
-                </h3>
-
-                <p className="mt-4 flex-1 text-sm leading-7 text-[#564240]">
-                  La proyección cinematográfica reúne una historia técnica y
-                  artística propia. Los proyectores, las películas y los
-                  procesos de exhibición forman parte de un patrimonio que
-                  queremos conocer, valorar y acercar al público.
-                </p>
-              </div>
-            </article>
-
-            <article className="flex flex-col bg-[#FEF9EE]">
-              <div className="relative flex aspect-[16/9] items-center justify-center overflow-hidden bg-[#2A2420]">
-                <div className="absolute inset-0 bg-gradient-to-br from-[#500606] via-[#2A2420] to-[#805603]" />
-
-                <div className="relative flex flex-col items-center text-center text-white">
-                  <Film size={65} strokeWidth={1} />
-                  <span className="mt-5 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#F6BD67]">
-                    Cine · Calle · Comunidad
-                  </span>
-                </div>
-
-                <span className="absolute left-5 top-5 bg-[#F6BD67] px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#2A2420]">
-                  Espacio compartido
-                </span>
-              </div>
-
-              <div className="flex flex-1 flex-col p-7 md:p-9">
-                <div className="mb-4 flex items-center gap-3 text-[#805603]">
-                  <Users size={19} />
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">
-                    Participación ciudadana
-                  </span>
-                </div>
-
-                <h3 className="font-serif text-2xl text-[#500606] md:text-3xl">
-                  El cine sale a la calle
-                </h3>
-
-                <p className="mt-4 flex-1 text-sm leading-7 text-[#564240]">
-                  Las plazas y los espacios públicos pueden convertirse en
-                  escenarios para compartir películas y experiencias. Queremos
-                  recuperar esa dimensión colectiva del cine y acercarla a
-                  nuestros barrios.
-                </p>
-              </div>
-            </article>
 
           </div>
         </div>
@@ -618,7 +694,7 @@ export default function QuienesSomosPage() {
                       Formulario de contacto
                     </p>
 
-                    <h3 className="mt-3 font-serif text-2xl text-[#500606] md:text-3xl">
+                    <h3 className="mt-3 font-serif text-2xl text-[#500606] md:text-3xl #contacto">
                       Cuéntanos qué tienes en mente.
                     </h3>
                   </div>

@@ -262,7 +262,7 @@ export default function Footer() {
             <span className="text-[#805603]">•</span>
 
             <Link
-              href="/contacto"
+              href="/quienes-somos#contacto"
               className="transition-colors hover:text-[#500606]"
             >
               Contacto
