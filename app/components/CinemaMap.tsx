@@ -11,8 +11,8 @@ html: `
 <div style="
     background:#500606;
     color:#FEF9EE;
-    width:34px;
-    height:34px;
+    width:32px;
+    height:32px;
     border-radius:50%;
     display:flex;
     align-items:center;
@@ -69,11 +69,9 @@ return (
         click: () => onSelect(cinema),
         }}
     >
-        <Popup>
+    <Popup>
         <strong>{cinema.name}</strong>
-        <br />
-        {cinema.description}
-        </Popup>
+    </Popup>
     </Marker>
     ))}
 </MapContainer>
