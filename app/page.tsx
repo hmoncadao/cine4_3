@@ -142,7 +142,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div className="absolute -bottom-5 -left-3 hidden rounded bg-[#500606] px-5 py-4 text-[#FEF9EE] shadow-lg sm:block">
+            <div className="absolute -bottom-5 -right-3 hidden rounded bg-[#500606] px-5 py-4 text-[#FEF9EE] shadow-lg sm:block">
               <p className="font-serif text-xl italic">
                 Cine para recordar.
               </p>

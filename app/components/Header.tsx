@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Disc3, Menu, X, ArrowRight } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 const navigation = [
   { href: "/", label: "Inicio" },
@@ -14,6 +15,8 @@ const navigation = [
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const pathname = usePathname();
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -71,7 +74,7 @@ export default function Header() {
                 key={item.href}
                 href={item.href}
                 className={`flex items-center gap-1.5 border-b py-2 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors ${
-                  index === 0
+                  pathname === item.href
                     ? "border-[#500606] text-[#500606]"
                     : "border-transparent text-[#564240] hover:border-[#500606] hover:text-[#500606]"
                 }`}
@@ -119,27 +122,49 @@ export default function Header() {
           className="border-t border-[#DCC0BD] bg-[#FEF9EE] px-4 py-4 shadow-lg lg:hidden"
         >
           <div className="mx-auto grid max-w-[1440px] gap-2 sm:grid-cols-2">
-            {navigation.map((item, index) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={closeMenu}
-                className="flex items-center justify-between rounded-md px-3 py-3 font-sans text-xs font-semibold uppercase tracking-wider text-[#564240] transition-colors hover:bg-[#EDE8DD] hover:text-[#500606]"
-              >
-                <span className="flex items-center gap-3">
-                  <span className="font-mono text-[10px] text-[#805603]">
-                    0{index + 1}
+            {navigation.map((item, index) => {
+              const isActive = pathname === item.href;
+
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={closeMenu}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`flex items-center justify-between rounded-md px-3 py-3 font-sans text-xs font-semibold uppercase tracking-wider transition-colors ${
+                    isActive
+                      ? "bg-[#EDE8DD] text-[#500606]"
+                      : "text-[#564240] hover:bg-[#EDE8DD] hover:text-[#500606]"
+                  }`}
+                >
+                  <span className="flex items-center gap-3">
+                    <span className="font-mono text-[10px] text-[#805603]">
+                      0{index + 1}
+                    </span>
+
+                    {item.label}
+
+                    {item.tag && (
+                      <span className="rounded bg-[#500606] px-1.5 py-0.5 text-[9px] font-bold tracking-normal text-white">
+                        {item.tag}
+                      </span>
+                    )}
                   </span>
-                  {item.label}
-                </span>
-                <ArrowRight size={15} />
-              </Link>
-            ))}
+
+                  <ArrowRight size={15} />
+                </Link>
+              );
+            })}
 
             <Link
               href="/contacto"
               onClick={closeMenu}
-              className="flex items-center justify-between rounded-md bg-[#6E1D19] px-3 py-3 font-sans text-xs font-semibold uppercase tracking-wider text-[#FEF9EE] sm:col-span-2"
+              aria-current={pathname === "/contacto" ? "page" : undefined}
+              className={`flex items-center justify-between rounded-md px-3 py-3 font-sans text-xs font-semibold uppercase tracking-wider transition-colors sm:col-span-2 ${
+                pathname === "/contacto"
+                  ? "bg-[#500606] text-[#FEF9EE]"
+                  : "bg-[#6E1D19] text-[#FEF9EE] hover:bg-[#2A2420]"
+              }`}
             >
               Contacto
               <ArrowRight size={15} />
