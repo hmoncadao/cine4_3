@@ -220,6 +220,13 @@ export default function Footer() {
               >
                 Servicios
               </Link>
+
+              <Link
+                href="/compartir-recuerdos"
+                className="font-sans text-sm text-[#564240] transition-colors hover:text-[#6E1D19]"
+              >
+                Compartir Recuerdos
+              </Link>
             </div>
           </div>
 

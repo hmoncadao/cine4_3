@@ -38,3 +38,40 @@ body {
 .leaflet-bottom {
   z-index: 1;
 }
+
+
+/* Campos del formulario: cajas blancas sobre fondo crema */
+.form-input {
+  width: 100%;
+  border: 1px solid #e7d9c9;
+  background: #ffffff;
+  padding: 14px 16px;
+  color: #2a2420;
+  border-radius: 0;
+  font-family: "Hanken Grotesk", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.form-input::placeholder {
+  color: #89726f;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #500606;
+  background: #ffffff;
+}
+
+.form-input:focus-visible {
+  outline: 1px solid #500606;
+  outline-offset: 2px;
+}
+
+textarea.form-input {
+  min-height: 210px;
+  height: 210px;
+  resize: vertical;
+  overflow-y: auto;
+}
