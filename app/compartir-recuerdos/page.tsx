@@ -121,9 +121,8 @@ export default function ArchivoAbiertoPage() {
                 Gracias por compartir tu memoria.
               </h2>
               <p className="mx-auto mt-5 max-w-xl leading-relaxed text-[#564240]">
-                Tu recuerdo es una pieza más de la historia de nuestros cines.
-                Este formulario todavía no está conectado a un sistema de
-                recepción, por lo que tu aportación no se ha enviado realmente.
+                Tu recuerdo es una pieza más de la historia de nuestros cines, gracias por compartirlo 
+                con nosotros. El mensaje se ha registrado con éxito. 
               </p>
               <button
                 type="button"

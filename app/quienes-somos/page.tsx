@@ -1,458 +1,799 @@
-import React from "react";
 
-// Tipado de imágenes
-interface ImageCollection {
-  archive: string;
-  projector: string;
-  screening: string;
-}
+"use client";
 
-const images: ImageCollection = {
-  archive:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuCvgn_FQZ6e69ZkIQHWwrpc_MeajBnD5WzXzIEzn6E_BPMTdwcveJIA8WGti39VeF-OrirlsGfAZABUtTX7wfLm4BbAQQzfjB_-Tv_UzN2qejUt3bOPuCI5ezJB4jbIwspFCDviq0_N7YcjshEiTRrhma4qZPcq0bOgAZDafMO3JjOc-bia8hSjNKbtblFT4JERD2xZtC_LsDcUSAjmddwfDWCzB-iYuV47sCQlgk08",
-  projector:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuCoqhrzysrL0xl9zp2Qx_UYDW_gnhBYAxoNuAnDomExBh0_NSP1jE_IGVBTnHtZiGgHq4xLZBEWgrR_opdsclPXRcO2-Mw9fNQiaj45yF9M_rM5MTJ1oTVlUfPYYo7og7r6rsV5pH8i9prEbb1Voce_qXVEtA79C7yBJk01rqrX1VPUWbMHg5Eylcm7GLFSBdhgm6vnf7BSaghw8vVZMCWrbRtNr-EDWqzOfN5q8KU0",
-  screening:
-    "https://lh3.googleusercontent.com/aida-public/AB6AXuA138aauoldy-ndiHqL9dVsv1xbZqnv4xIOvkfEp39KbmmSrhBCNlHl30H-86TCevhwKbmxbDBh-BMZ2uytGgKpFM8fgPnG4mNjuKylJmJmMxR1FeNGIKe4we5OWDoLuWSx7TczGzwMPnTVIvC5scFiTzS7nIJj-HbRaclDMsYY2kJtAXQwFBqMdAhtXpfsGrHP9ZO7eXc6A_W3EUv3_A2fJCRtKHmUeYtMCDakO4sE",
-};
+import { useState, type FormEvent } from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Film,
+  Camera,
+  MapPin,
+  Archive,
+  Heart,
+  Clapperboard,
+  Users,
+  BookOpen,
+  Lightbulb,
+  CheckCircle2,
+  Mail,
+  MessageCircle,
+  Send,
+  Projector,
+  ScanEye,
+} from "lucide-react";
 
-// Tipado del equipo
-interface TeamMember {
-  code: string;
-  role: string;
-  name: string;
-  description: string;
-  detail: string;
-  icon: string;
-  image: string;
-}
+export default function QuienesSomosPage() {
+  const [submitted, setSubmitted] = useState(false);
 
-const team: TeamMember[] = [
-  {
-    code: "DOC-01 // DIRECCIÓN",
-    role: "DIRECCIÓN ARTÍSTICA & ARCHIVO",
-    name: "Dra. Irene Valls",
-    description:
-      "Historiadora del Cine (UCM) y conservadora de patrimonio fílmico. Especialista en salas de postguerra en la Península Ibérica.",
-    detail: "18 AÑOS EN PRESERVACIÓN",
-    icon: "local_activity",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuAxLop66gjys4wJZ1P5LdhS_lhJ05MYxoBzXZY8FpTBULSh0s_Mn0ql9ouISuWXFT3puJBof1VBb2U2mAAdeJ0Y0GE5WX3-3ajPP2EzJRuxJcG_R7edpWOPf0cMS6_3rNDngiZ5Z4R6BIlrs_n6ot1qzK-2od0z2A3o5FATHHAUu6wbtfBgp_gFSDSs0rotTa-pH86YbVzQldQcZncThVz4kyJ9W8J86-m7KUyRtLxa",
-  },
-  {
-    code: "DOC-02 // TALLER",
-    role: "JEFE DE PROYECCIÓN MECÁNICA",
-    name: "Mateo Benítez",
-    description:
-      "Proyeccionista de tercera generación. Comenzó como aprendiz en el Cine Argüelles en 1982. Custodio de la colección de cabinas móviles.",
-    detail: "+3.000 ROLLOS PROYECTADOS",
-    icon: "precision_manufacturing",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuD13FhYLeRYkHGfwomgLfGThrLfuoUYLoSUMKffK18yZehSUdiQq3lQfNuA5zev0o1Omxbhyzi3LFGLhCFB7KO9v5tM0Uiu2X0fdAGzAx_3P9TeGSCljUtCWCIeEFnzRhI-ha5CA2dGMluDFa-bk4X5HWnvjmoOnUvKNjB5d95CWAii9oZmUkhWEF6ikCg6t3OGzY5zf9OUvYhDBq0-vAdAufYHVtJZ51DM9dGF_CAQ",
-  },
-  {
-    code: "DOC-03 // MEMORIA",
-    role: "INVESTIGADORA DE HISTORIA ORAL",
-    name: "Lucía Carmona",
-    description:
-      "Antropóloga visual e investigadora barrial. Coordina las grabaciones testimoniales de espectadores mayores y extrabajadores de cines.",
-    detail: "RESPONSABLE DEL FONDO AUDIO",
-    icon: "record_voice_over",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuC5qQ1B-x7b0ku-bZeMJIKbSIHaAUmwgmbpGFZpYp2H_XRDwDO2PUidlVy5g-w1Sb6jmDGZcPdop4z3SYQNQ_6G3179Psy6MIG83JTryz2R2jqdfApQultXjZQ9TOHIa-fuqGEGNuvyTLPWLpTY_t7VpzEMi7Rr2w1Vp8rqLp2NSVuJDRHqVFsblB-wOkJUQLOfiLFzJyihqqrQWM-eZpchKyKVT4gcifW4z3p8jbqj",
-  },
-  {
-    code: "DOC-04 // CIUDAD",
-    role: "MEDIACIÓN URBANA Y LICENCIAS",
-    name: "Gabriel Santoro",
-    description:
-      "Arquitecto y gestor cultural. Articula los acuerdos con las asociaciones vecinales y canaliza los permisos de uso de calzada y plazas públicas.",
-    detail: "COORDINACIÓN TERRITORIAL",
-    icon: "public",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuAgMNkx0QDQkyfJN9924WOGngvYh7GT-cLhtysnmt50zl64Y2ECaAuy-B1_ZdyI3wLMefGy3IhJN46kdDKrb0dd1TV570-Afc4-SLx8gIvQjff6eCNoUf-wld79ixh68WCOD0K7_urLP8rfvwdwhSHyXo1stC2AIuju3ga9634pvfvXFIelDyqdE12Kdzni1OI9dgQEbujL2eTDr9DlJxkfL1CxnCUvQP1Vs5IWUUJz",
-  },
-];
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
 
-// Tipado de ejes
-interface Axis {
-  number: string;
-  icon: string;
-  title: string;
-  description: string;
-  label: string;
-  value: string;
-}
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
 
-const axes: Axis[] = [
-  {
-    number: "01",
-    icon: "travel_explore",
-    title: "Arqueología Urbana & Emocional",
-    description:
-      "Cartografiamos las salas clausuradas, teatros reconvertidos en supermercados y solares baldíos. Recolectamos folletos de mano, billetes de taquilla, fotografías de familia y testimonios orales de trabajadores de cabina antes de que su rastro desaparezca de la memoria comunitaria.",
-    label: "FONDO DOCUMENTAL",
-    value: "3.400 ARCHIVOS DIGITALES",
-  },
-  {
-    number: "02",
-    icon: "apartment",
-    title: "Espacio Público Democrático",
-    description:
-      "Mediación con asociaciones vecinales, asambleas barriales y corporaciones locales para la pacificación temporal del espacio urbano. Transformamos esquinas hostiles y solares abandonados en oasis culturales de convivencia segura, respetuosa y libre de consumo forzoso.",
-    label: "LOCALIZACIONES",
-    value: "26 PLAZAS ACTIVAS",
-  },
-  {
-    number: "03",
-    icon: "school",
-    title: "Pedagogía Cinematográfica",
-    description:
-      "Talleres prácticos de iniciación a la emulsión fotoquímica, montaje manual en moviola y mantenimiento mecánico para jóvenes proyeccionistas. Democratizamos el conocimiento técnico del siglo XX para que las nuevas generaciones aprendan a preservar y hacer circular el patrimonio celuloide.",
-    label: "ALUMNOS FORMADOS",
-    value: "120 OPERADORES JÓVENES",
-  },
-];
+    // Confirmación visual. El formulario aún no está conectado
+    // a ningún servicio de envío de mensajes.
+    setSubmitted(true);
+  };
 
-// Tipado del componente Eyebrow
-interface EyebrowProps {
-  children: React.ReactNode;
-  className?: string;
-}
-
-function Eyebrow({ children, className = "" }: EyebrowProps) {
   return (
-    <span className={`font-sans text-[11px] font-semibold uppercase tracking-[.14em] ${className}`}>
-      {children}
-    </span>
-  );
-}
+    <main className="min-h-screen bg-[#FEF9EE] text-[#2A2420]">
 
-type MetadataItem = [string, string | number];
-
-interface MetadataProps {
-  items: MetadataItem[];
-}
-
-function Metadata({ items } : MetadataProps) {
-  return (
-    <div className="grid grid-cols-3 gap-2 rounded bg-[#ede8dd] p-3 text-center">
-      {items.map(([label, value]) => (
-        <div key={label}>
-          <span className="mb-1 block text-[10px] uppercase tracking-wider text-[#564240]">
-            {label}
-          </span>
-          <span className="text-xs font-semibold text-[#2a2420]">{value}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-interface TechniqueCardProps {
-  image: string;
-  tag: string;
-  badge: string;
-  eyebrow: string;
-  reference: string;
-  title: string;
-  description: string;
-  metadata: MetadataItem[];
-}
-
-function TechniqueCard({ image, tag, badge, eyebrow, reference, title, description, metadata } : TechniqueCardProps) {
-  return (
-    <article className="flex flex-col overflow-hidden rounded bg-[#f2ede2] shadow-md">
-      <div className="relative h-72 sm:h-80">
-        <img src={image} alt={title} className="h-full w-full object-cover" />
-        <span className="absolute left-4 top-4 rounded bg-[#2a2420]/90 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-widest text-[#fef9ee]">
-          {tag}
-        </span>
-        <span className="absolute bottom-4 right-4 rounded bg-[#fef9ee] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#500606]">
-          {badge}
-        </span>
-      </div>
-      <div className="flex flex-1 flex-col justify-between gap-6 p-6">
-        <div>
-          <div className="flex flex-wrap justify-between gap-2 pb-2 text-[10px] font-semibold tracking-widest text-[#805603]">
-            <span>{eyebrow}</span>
-            <span>{reference}</span>
-          </div>
-          <h3 className="mb-2 font-serif text-2xl font-semibold text-[#2a2420]">{title}</h3>
-          <p className="text-sm leading-7 text-[#564240]">{description}</p>
-        </div>
-        <Metadata items={metadata} />
-      </div>
-    </article>
-  );
-}
-
-export default function PageBody() {
-  return (
-    <main className="min-h-screen bg-[#fef9ee] text-[#1d1c15]">
-      {/* Archival running header */}
-      <section className="bg-[#ede8dd] px-5 py-3 sm:px-8 lg:px-14">
-        <div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-2 font-sans text-[11px] font-semibold tracking-[.14em] text-[#564240] md:flex-row md:items-center">
+      {/* CABECERA EDITORIAL */}
+      <section className="bg-[#F2EDE2] px-6 py-4 md:px-12">
+        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#564240] sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-[#500606]">CAPÍTULO I // LA MEMORIA PROYECTADA</span>
-            <span className="text-[#dcc0bd]">•</span>
-            <span className="rounded bg-[#fef9ee] px-2 py-1 text-[#2a2420]">[ARCH-DOC 01]</span>
+            <span className="text-[#500606]">Cine 4:3</span>
+            <span className="text-[#C9B9A5]">•</span>
+            <span>Quiénes somos</span>
           </div>
-          <div className="flex flex-wrap gap-2 text-[#805603]">
-            <span>ACTA FUNDACIONAL</span><span>•</span>
-            <span>EDICIÓN ITINERANTE</span><span>•</span>
-            <span>PROYECCIÓN MECÁNICA 35MM / 16MM</span>
+
+          <div className="flex items-center gap-3 text-[#805603]">
+            <span>Memoria cinematográfica</span>
+            <span>•</span>
+            <span>Granada</span>
           </div>
         </div>
       </section>
 
-      {/* Editorial hero */}
-      <section className="px-5 py-14 sm:px-8 lg:px-14 lg:py-20">
-        <div className="mx-auto max-w-[1440px]">
-          <div className="grid items-end gap-8 lg:grid-cols-12">
-            <div className="flex flex-col gap-5 lg:col-span-8">
-              <div className="flex items-center gap-3">
-                <span className="h-0.5 w-8 bg-[#805603]" />
-                <Eyebrow className="text-[#805603]">DOSSIER CURATORIAL // IDENTIDAD &amp; RESISTENCIA</Eyebrow>
+      {/* HERO */}
+      <section className="px-6 py-20 md:px-12 md:py-32">
+        <div className="mx-auto max-w-7xl">
+          <div className="grid items-end gap-12 lg:grid-cols-12">
+
+            <div className="lg:col-span-8">
+              <div className="mb-8 flex items-center gap-3">
+                <span className="h-px w-9 bg-[#805603]" />
+                <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#805603]">
+                  Identidad · Memoria · Cultura
+                </span>
               </div>
-              <h1 className="font-serif text-5xl leading-[1.05] tracking-tight text-[#500606] sm:text-6xl lg:text-7xl">
-                Revivir el latido del barrio a través del haz de luz.
+
+              <h1 className="max-w-5xl font-serif text-5xl leading-[1.08] tracking-tight text-[#500606] md:text-7xl lg:text-8xl">
+                Revivir el barrio
+                <br />
+                <span className="italic">
+                  a través del cine.
+                </span>
               </h1>
-            </div>
-            <aside className="flex flex-col gap-3 rounded bg-[#f8f3e8] p-6 shadow-sm lg:col-span-4">
-              <Eyebrow className="text-[#805603]">REGISTRO DE INTENCIONES</Eyebrow>
-              <p className="text-[15px] leading-7 text-[#564240]">
-                No somos un festival estival ni un pase comercial al fresco. Somos un colectivo de archivistas, proyeccionistas y vecinos empeñados en desenterrar las salas desaparecidas para devolver la liturgia del cine a los adoquines.
+
+              <p className="mt-9 max-w-2xl text-lg leading-8 text-[#564240] md:text-xl">
+                Cine 4:3 nace de una idea: recuperar la memoria de los antiguos
+                cines y reconocer el papel que tuvieron en la vida de nuestros
+                barrios. Queremos volver a mirar esos espacios, escuchar sus
+                historias y acercar el cine a la comunidad.
               </p>
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#dcc0bd] pt-3 font-sans text-[11px] text-[#2a2420]">
-                <span>TOMO II / PÁG. 14</span>
-                <span className="font-bold text-[#500606]">BARRIO DEL CARMEN • MADRID SUR</span>
+
+              <div className="mt-10 flex flex-wrap gap-4">
+                <Link
+                  href="/cines-con-historia"
+                  className="group inline-flex items-center gap-4 bg-[#500606] px-7 py-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#6E1D19]"
+                >
+                  Explorar los cines
+                  <ArrowRight
+                    size={17}
+                    className="transition-transform group-hover:translate-x-1"
+                  />
+                </Link>
+
+                <Link
+                  href="/archivo-abierto"
+                  className="inline-flex items-center gap-3 border border-[#D9CBB9] px-7 py-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#500606] transition-colors hover:border-[#500606]"
+                >
+                  Compartir un recuerdo
+                </Link>
               </div>
-            </aside>
+            </div>
+
+            <div className="bg-[#F8F3E8] p-7 lg:col-span-4 lg:p-8">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#805603]">
+                Nuestra mirada
+              </span>
+
+              <p className="mt-6 font-serif text-2xl leading-relaxed text-[#500606] md:text-3xl">
+                El cine es mucho más que una pantalla: es un lugar de encuentro,
+                recuerdos compartidos y vida de barrio.
+              </p>
+
+              <div className="mt-8 border-t border-[#E7D9C9] pt-5">
+                <span className="text-xs leading-6 text-[#564240]">
+                  Un proyecto para recuperar historias, espacios y experiencias
+                  vinculadas a la cultura cinematográfica.
+                </span>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
 
-      {/* Archive and manifesto */}
-      <section className="bg-[#f8f3e8] px-5 py-14 sm:px-8 lg:px-14 lg:py-20">
-        <div className="mx-auto grid max-w-[1440px] items-start gap-10 lg:grid-cols-12">
-          <div className="flex flex-col gap-5 lg:col-span-5">
-            <article className="flex flex-col gap-4 rounded bg-[#fef9ee] p-5 shadow-md sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ede8dd] pb-3">
-                <Eyebrow className="text-[#805603]">EXPEDIENTE FOTOGRÁFICO</Eyebrow>
-                <span className="rounded bg-[#ede8dd] px-2 py-1 text-[10px] font-semibold text-[#1d1c15]">35MM CONTACT-SHEET</span>
-              </div>
-              <div className="relative aspect-[4/3] overflow-hidden rounded bg-[#2a2420]">
-                <img src={images.archive} alt="Fotografía de archivo de la fachada del Gran Teatro Cervantes en 1964" className="h-full w-full object-cover contrast-125 sepia-[.25]" />
-                <span className="absolute bottom-3 left-3 rounded bg-[#2a2420]/90 px-3 py-1.5 text-[10px] tracking-widest text-[#f5f0e5]">PLACA 18 × 24 CM • EMULSIÓN PLATA</span>
-              </div>
-              <div className="flex flex-col gap-2">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold text-[#500606]">REGISTRO: FRM-0652 // GRAN TEATRO CERVANTES (1964)</span>
-                  <span className="rounded bg-[#ffdad6]/40 px-2 py-1 text-[10px] font-semibold text-[#ba1a1a]">[DERRIBADO EN 1985]</span>
-                </div>
-                <p className="text-sm leading-6 text-[#564240]">
-                  Fotografía recuperada del fondo fotográfico municipal. Sala de 840 butacas de madera de roble, derribada para construir un aparcamiento de residentes. En su solar hoy proyectamos cada primer viernes de septiembre sobre la medianera de ladrillo visto.
-                </p>
-              </div>
-              <div className="grid grid-cols-2 gap-3 rounded bg-[#f2ede2] p-3 font-sans text-[10px] tracking-wider">
-                <div><span className="mb-1 block text-[#564240]">COBERTURA ORIGINAL:</span><strong className="text-[#2a2420]">12 DISTRITOS</strong></div>
-                <div><span className="mb-1 block text-[#564240]">SALAS PERDIDAS:</span><strong className="text-[#500606]">48 EDIFICIOS REGISTRADOS</strong></div>
-              </div>
-            </article>
-            <div className="flex items-center gap-4 rounded bg-[#ede8dd] p-5">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#6e1d19] text-2xl text-[#fef9ee]">⌛</div>
-              <div>
-                <Eyebrow className="text-[#805603]">ARCHIVO DE HISTORIA ORAL</Eyebrow>
-                <h3 className="font-serif text-2xl text-[#2a2420]">184 Testimonios Registrados</h3>
-                <p className="text-xs leading-5 text-[#564240]">Vecinos, acomodadoras, proyeccionistas y taquilleras de 1952 a 1989.</p>
-              </div>
-            </div>
-          </div>
+      {/* IMAGEN Y MEMORIA */}
+      <section className="bg-[#F8F3E8] px-6 py-20 md:px-12 md:py-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12">
 
-          <article className="flex flex-col gap-5 lg:col-span-7 lg:pl-4">
-            <div className="flex items-center gap-2 text-[#500606]">
-              <span className="text-xl">▤</span>
-              <Eyebrow>TEXTO FUNDACIONAL</Eyebrow>
+          <div className="lg:col-span-5">
+            <div className="mb-6 flex items-center gap-3">
+              <Archive size={19} className="text-[#805603]" />
+              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#805603]">
+                Memoria cinematográfica
+              </span>
             </div>
-            <h2 className="font-serif text-4xl leading-tight text-[#2a2420] sm:text-5xl">
-              Manifiesto del Retorno: Por qué el cine pertenece a la plaza.
+
+            <h2 className="font-serif text-4xl leading-tight text-[#500606] md:text-5xl">
+              Cada cine guarda
+              <br />
+              <span className="italic">una historia.</span>
             </h2>
-            <div className="space-y-6 text-base leading-8 text-[#1d1c15]">
+
+            <div className="mt-8 space-y-5 text-base leading-8 text-[#564240]">
               <p>
-                El cine no nació como consumo privado ni como un flujo incesante de fotogramas digeridos en pantallas individuales. Nació como asamblea popular, fiesta comunitaria y refugio tras la jornada laboral. Cuando los barrios perdieron sus cines de sesión continua, perdieron también su mayor ágora civil.
+                Durante décadas, las salas de cine fueron lugares esenciales
+                para la vida social y cultural de los barrios. En ellas se
+                compartían películas, encuentros, primeras citas y recuerdos
+                que todavía permanecen en la memoria de muchas personas.
               </p>
-              <blockquote className="relative my-2 overflow-hidden rounded bg-[#ede8dd] p-6 sm:p-9">
-                <span className="pointer-events-none absolute -bottom-16 -right-2 font-serif text-[180px] leading-none text-[#9e4039]/10">”</span>
-                <p className="relative z-10 font-serif text-2xl italic leading-relaxed text-[#500606] sm:text-3xl">
-                  «El cine no nació para el aislamiento del teléfono ni la soledad del algoritmo. Nació para que quinientas miradas respirasen juntas al mismo segundo frente a una sábana tensada bajo las estrellas.»
+
+              <p>
+                Con el paso del tiempo, muchos de aquellos espacios cerraron,
+                cambiaron de uso o desaparecieron. Sin embargo, su historia
+                continúa viva en las fotografías, los documentos y los relatos
+                de quienes los conocieron.
+              </p>
+
+              <p>
+                Cine 4:3 quiere contribuir a recuperar ese patrimonio y hacerlo
+                accesible a nuevas generaciones.
+              </p>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="relative overflow-hidden bg-[#2A2420]">
+              <img
+                src="/images/cine-historico.jpg"
+                alt="Imagen de un antiguo cine"
+                className="aspect-[4/3] w-full object-cover sepia-[0.15]"
+              />
+
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#1D1C15]/80 to-transparent p-6 md:p-8">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F6BD67]">
+                  Archivo · Patrimonio · Comunidad
                 </p>
-                <footer className="relative z-10 mt-5 flex flex-wrap items-center gap-3 font-sans text-[10px] font-semibold tracking-widest text-[#805603]">
-                  <span>CONSEJO EDITORIAL</span><span>—</span><span>JUNIO DE 2021</span>
-                </footer>
-              </blockquote>
-              <p>
-                Nos negamos a contemplar la ciudad como un mero corredor logístico. Cuando instalamos un proyector de arco de xenón o una linterna analógica sobre una acera, suspendemos durante dos horas la tiranía del tráfico rodado y el reclamo publicitario. El haz de luz corta la noche y reconfigura la arquitectura: la medianera de una vivienda se convierte en pantalla cómplice y los balcones se transforman en palcos espontáneos.
-              </p>
-              <p className="text-sm text-[#564240]">
-                Reivindicamos la lentitud del arrastre manual, el calor de las válvulas termoiónicas y la fricción de la película tocando la ventanilla. El celuloide posee un pulso orgánico que ninguna compresión digital podrá emular jamás.
-              </p>
-            </div>
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#dcc0bd] pt-5">
-              <div className="flex items-center gap-3">
-                <span className="text-2xl text-[#805603]">✧</span>
-                <div>
-                  <p className="text-xs font-bold text-[#1d1c15]">FIRMADO POR LA ASOCIACIÓN DE AMIGOS DEL CELULOIDE</p>
-                  <p className="text-xs text-[#564240]">Colectivo vecinal adscrito a la Carta Europea de Archivos Populares</p>
-                </div>
+                <p className="mt-2 font-serif text-2xl text-white md:text-3xl">
+                  La memoria también se proyecta.
+                </p>
               </div>
-              <span className="rounded bg-[#fef9ee] px-3 py-2 text-[10px] font-semibold tracking-wider text-[#2a2420] shadow-sm">FOLIO 04 / ACTA N° 2021-B</span>
             </div>
-          </article>
+
+            <div className="mt-4 flex items-center justify-between text-[10px] uppercase tracking-[0.15em] text-[#89726F]">
+              <span>Cine 4:3 · Archivo visual</span>
+              <span>Granada</span>
+            </div>
+          </div>
+
         </div>
       </section>
 
-      {/* Technique */}
-      <section className="px-5 py-14 sm:px-8 lg:px-14 lg:py-20">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-8">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <Eyebrow className="text-[#805603]">DISCIPLINA MATERIAL</Eyebrow>
-              <h2 className="mt-2 max-w-4xl font-serif text-4xl leading-tight text-[#500606] sm:text-5xl">Materia Prima &amp; Técnica: El Oficio y el Celuloide</h2>
+      {/* MANIFIESTO */}
+      <section className="px-6 py-20 md:px-12 md:py-32">
+        <div className="mx-auto max-w-7xl">
+
+          <div className="grid gap-12 lg:grid-cols-12">
+
+            <div className="lg:col-span-4">
+              <div className="flex items-center gap-3">
+                <BookOpen size={19} className="text-[#805603]" />
+                <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#805603]">
+                  Nuestra filosofía
+                </span>
+              </div>
+
+              <h2 className="mt-6 font-serif text-4xl leading-tight text-[#500606] md:text-5xl">
+                El cine pertenece
+                <span className="italic"> a todos.</span>
+              </h2>
+
+              <p className="mt-7 text-sm leading-7 text-[#564240]">
+                Defendemos una cultura cinematográfica cercana, participativa
+                y conectada con la historia de los lugares que habitamos.
+              </p>
             </div>
-            <p className="max-w-md text-sm leading-6 text-[#564240]">
-              La persistencia de la visión mediante proyectores electromecánicos restaurados pieza a pieza y la reapropiación pacífica del suelo común.
+
+            <div className="lg:col-span-8">
+              <div className="space-y-7 text-base leading-8 text-[#564240] md:text-lg">
+                <p>
+                  El cine fue durante mucho tiempo una experiencia colectiva.
+                  Las salas formaban parte del paisaje cotidiano: estaban
+                  presentes en las calles, en las conversaciones y en la
+                  identidad de los barrios.
+                </p>
+
+                <p>
+                  Recuperar su memoria significa también recuperar una parte
+                  de nuestra historia social. Significa reconocer los espacios
+                  que compartimos y las experiencias que nos unen a través del
+                  tiempo.
+                </p>
+
+                <div className="relative my-10 overflow-hidden bg-[#F2EDE2] p-8 md:p-12">
+                  <span className="absolute right-5 top-0 font-serif text-[130px] leading-none text-[#500606]/10">
+                    ”
+                  </span>
+
+                  <p className="relative z-10 font-serif text-2xl italic leading-relaxed text-[#500606] md:text-3xl">
+                    «Revivir el barrio a través del cine es volver a encontrarnos
+                    con los lugares, las historias y las personas que forman
+                    parte de nuestra memoria.»
+                  </p>
+
+                  <div className="relative z-10 mt-8 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#805603]">
+                    <span className="h-px w-8 bg-[#805603]" />
+                    Cine 4:3
+                  </div>
+                </div>
+
+                <p>
+                  Por eso apostamos por investigar, documentar y compartir.
+                  Queremos que la memoria de los antiguos cines no quede
+                  limitada a los recuerdos individuales, sino que pueda
+                  convertirse en un patrimonio común.
+                </p>
+
+                <p>
+                  También creemos en la capacidad del cine para transformar
+                  los espacios cotidianos en lugares de encuentro. Una
+                  proyección puede recuperar una plaza, activar una calle y
+                  generar nuevas relaciones entre vecinos.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* MATERIA Y TÉCNICA */}
+      <section className="bg-[#F2EDE2] px-6 py-20 md:px-12 md:py-28">
+        <div className="mx-auto max-w-7xl">
+
+          <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#805603]">
+                Cultura y patrimonio
+              </span>
+
+              <h2 className="mt-4 max-w-2xl font-serif text-4xl leading-tight text-[#500606] md:text-5xl">
+                La materia, la imagen
+                <br />
+                <span className="italic">y la experiencia.</span>
+              </h2>
+            </div>
+
+            <p className="max-w-md text-sm leading-7 text-[#564240]">
+              El cine es también un conjunto de objetos, técnicas y
+              conocimientos que merece la pena conservar y transmitir.
             </p>
           </div>
-          <div className="grid gap-8 lg:grid-cols-2">
-            <TechniqueCard
-              image={images.projector}
-              tag="MÁQUINA & ARTEFACTO // 35MM"
-              badge="24 FOTOGRAMAS / SEGUNDO"
-              eyebrow="RESTAURACIÓN MECÁNICA"
-              reference="OSSA 1968 & VICTORIA 5"
-              title="El Arrastre Mecánico (24 FPS)"
-              description="Operamos cabinas móviles montadas sobre remolques adaptados. Empleamos proyectores Ossa de fabricación española y Victoria 5 recuperados de cines en ruinas del levante. Cada proyección exige el enhebrado a mano, la sincronización de la cruz de malta y el empalme con acetato de etilo."
-              metadata={[["CALIBRE", "35mm & 16mm"], ["OBTURACIÓN", "3 Palas 72Hz"], ["LENTE", "Anamórfica 2.39"]]}
-            />
-            <TechniqueCard
-              image={images.screening}
-              tag="TOPOLOGÍA URBANA // CONVIVENCIA"
-              badge="ACCESO LIBRE Y GRATUITO"
-              eyebrow="SOCIO-ESPACIAL"
-              reference="PLAZA & CALLE PÚBLICA"
-              title="La Grada Involuntaria (Plaza Pública)"
-              description="Sin taquilla ni tornos. Los vecinos bajan sillas de playa, taburetes de fórmica y mantas de lana desde sus portales. El espacio público deja de ser un lugar de paso acelerado para convertirse en una sala de estar al aire libre donde se mezclan tres generaciones sin distinción de origen ni renta."
-              metadata={[["ASIENTOS", "Aportación Libre"], ["AFORO MEDIO", "450 Vecinos"], ["PERMISO", "Uso Cultural Libre"]]}
-            />
+
+          <div className="grid gap-7 md:grid-cols-2">
+
+            <article className="flex flex-col bg-[#FEF9EE]">
+              <div className="relative aspect-[16/9] overflow-hidden bg-[#2A2420]">
+                <img
+                  src="/images/portada-cine.jpg"
+                  alt="Imagen relacionada con la proyección cinematográfica"
+                  className="h-full w-full object-cover"
+                />
+
+                <span className="absolute left-5 top-5 bg-[#500606] px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-white">
+                  Imagen y técnica
+                </span>
+              </div>
+
+              <div className="flex flex-1 flex-col p-7 md:p-9">
+                <div className="mb-4 flex items-center gap-3 text-[#805603]">
+                  <Projector size={19} />
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">
+                    Cultura cinematográfica
+                  </span>
+                </div>
+
+                <h3 className="font-serif text-2xl text-[#500606] md:text-3xl">
+                  La magia de proyectar
+                </h3>
+
+                <p className="mt-4 flex-1 text-sm leading-7 text-[#564240]">
+                  La proyección cinematográfica reúne una historia técnica y
+                  artística propia. Los proyectores, las películas y los
+                  procesos de exhibición forman parte de un patrimonio que
+                  queremos conocer, valorar y acercar al público.
+                </p>
+              </div>
+            </article>
+
+            <article className="flex flex-col bg-[#FEF9EE]">
+              <div className="relative flex aspect-[16/9] items-center justify-center overflow-hidden bg-[#2A2420]">
+                <div className="absolute inset-0 bg-gradient-to-br from-[#500606] via-[#2A2420] to-[#805603]" />
+
+                <div className="relative flex flex-col items-center text-center text-white">
+                  <Film size={65} strokeWidth={1} />
+                  <span className="mt-5 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#F6BD67]">
+                    Cine · Calle · Comunidad
+                  </span>
+                </div>
+
+                <span className="absolute left-5 top-5 bg-[#F6BD67] px-3 py-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#2A2420]">
+                  Espacio compartido
+                </span>
+              </div>
+
+              <div className="flex flex-1 flex-col p-7 md:p-9">
+                <div className="mb-4 flex items-center gap-3 text-[#805603]">
+                  <Users size={19} />
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.18em]">
+                    Participación ciudadana
+                  </span>
+                </div>
+
+                <h3 className="font-serif text-2xl text-[#500606] md:text-3xl">
+                  El cine sale a la calle
+                </h3>
+
+                <p className="mt-4 flex-1 text-sm leading-7 text-[#564240]">
+                  Las plazas y los espacios públicos pueden convertirse en
+                  escenarios para compartir películas y experiencias. Queremos
+                  recuperar esa dimensión colectiva del cine y acercarla a
+                  nuestros barrios.
+                </p>
+              </div>
+            </article>
+
           </div>
         </div>
       </section>
 
-      {/* Three operational pillars */}
-      <section className="bg-[#f8f3e8] px-5 py-14 sm:px-8 lg:px-14 lg:py-20">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-8">
-          <div>
-            <Eyebrow className="text-[#805603]">METODOLOGÍA DE INTERVENCIÓN</Eyebrow>
-            <h2 className="mt-2 max-w-5xl font-serif text-4xl leading-tight text-[#500606] sm:text-5xl">Estructura de Acción: Los Tres Ejes Operativos</h2>
+      {/* TRES EJES */}
+      <section className="px-6 py-20 md:px-12 md:py-28">
+        <div className="mx-auto max-w-7xl">
+
+          <div className="mb-12">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#805603]">
+              Nuestra forma de trabajar
+            </span>
+
+            <h2 className="mt-4 font-serif text-4xl leading-tight text-[#500606] md:text-5xl">
+              Tres caminos,
+              <br />
+              <span className="italic">una misma memoria.</span>
+            </h2>
           </div>
+
           <div className="grid gap-6 md:grid-cols-3">
-            {axes.map((axis) => (
-              <article key={axis.number} className="flex flex-col justify-between gap-6 rounded bg-[#fef9ee] p-6 shadow-sm transition-shadow hover:shadow-lg">
-                <div className="flex flex-col gap-4">
-                  <div className="flex items-center justify-between">
-                    <span className="font-serif text-5xl leading-none text-[#9e4039]">{axis.number}</span>
-                    <span className="text-2xl text-[#805603]" aria-hidden="true">✦</span>
-                  </div>
-                  <h3 className="font-serif text-2xl font-semibold text-[#2a2420]">{axis.title}</h3>
-                  <p className="text-sm leading-7 text-[#564240]">{axis.description}</p>
-                </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded bg-[#ede8dd] p-3 font-sans text-[10px] text-[#2a2420]">
-                  <span>{axis.label}</span><strong className="text-[#500606]">{axis.value}</strong>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* Curatorial team */}
-      <section className="px-5 py-14 sm:px-8 lg:px-14 lg:py-20">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-8">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <Eyebrow className="text-[#805603]">EXPEDIENTE HUMANO</Eyebrow>
-              <h2 className="mt-2 font-serif text-4xl leading-tight text-[#500606] sm:text-5xl">Ficha de Rodaje // Equipo Curatorial</h2>
-            </div>
-            <span className="w-fit rounded bg-[#ede8dd] px-3 py-2 font-sans text-[10px] font-semibold tracking-wider text-[#564240]">EQUIPO DE GESTIÓN Y TALLER 2025</span>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {team.map((member) => (
-              <article key={member.code} className="group flex flex-col overflow-hidden rounded bg-[#f2ede2] shadow-sm transition-shadow hover:shadow-lg">
-                <div className="relative aspect-[3/4] overflow-hidden bg-[#2a2420]">
-                  <img src={member.image} alt={`Retrato de ${member.name}`} className="h-full w-full object-cover grayscale contrast-125 transition-transform duration-300 group-hover:scale-105" />
-                  <span className="absolute left-3 top-3 rounded bg-[#2a2420]/90 px-2 py-1 font-sans text-[10px] tracking-widest text-[#fef9ee]">{member.code}</span>
-                </div>
-                <div className="flex flex-1 flex-col justify-between gap-4 p-5">
-                  <div>
-                    <Eyebrow className="text-[#805603]">{member.role}</Eyebrow>
-                    <h3 className="mt-1 font-serif text-2xl text-[#2a2420]">{member.name}</h3>
-                    <p className="mt-2 text-sm leading-6 text-[#564240]">{member.description}</p>
-                  </div>
-                  <div className="flex items-center gap-2 border-t border-[#dcc0bd] pt-3 font-sans text-[10px] font-semibold tracking-wide text-[#2a2420]">
-                    <span className="text-[#500606]" aria-hidden="true">✦</span>{member.detail}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Community archive call to action */}
-      <section className="px-5 py-14 sm:px-8 lg:px-14 lg:py-20">
-        <div className="relative mx-auto max-w-[1440px] overflow-hidden rounded-xl bg-[#500606] p-7 text-[#fef9ee] shadow-xl sm:p-10 lg:p-14">
-          <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full bg-[#6e1d19]/50 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-16 left-8 h-80 w-80 rounded-full bg-[#805603]/20 blur-3xl" />
-          <div className="relative z-10 grid items-center gap-10 lg:grid-cols-12">
-            <div className="flex flex-col gap-4 lg:col-span-8">
-              <div className="flex items-center gap-2 text-[#ffddb1]">
-                <span aria-hidden="true">✧</span>
-                <Eyebrow>LLAMAMIENTO CIUDADANO ABIERTO</Eyebrow>
+            <article className="flex flex-col border border-[#E7D9C9] bg-[#F8F3E8] p-7 transition-shadow hover:shadow-md md:p-8">
+              <div className="mb-9 flex items-center justify-between">
+                <span className="font-serif text-5xl text-[#500606]/40">01</span>
+                <Archive size={25} className="text-[#805603]" />
               </div>
-              <h2 className="font-serif text-4xl leading-tight text-[#fef9ee] sm:text-5xl">¿Conserva fotografías, programas o entradas de un cine de su barrio?</h2>
-              <p className="max-w-2xl text-base leading-7 text-[#fef9ee]/90">
-                El archivo de <em>El Cine Vuelve a la Calle</em> se construye gracias a las donaciones y préstamos temporales de los vecinos. Digitalizamos sus materiales en alta resolución sin coste alguno y se los devolvemos con un certificado oficial de preservación comunitaria.
+
+              <h3 className="font-serif text-2xl text-[#500606]">
+                Investigar y conservar
+              </h3>
+
+              <p className="mt-5 flex-1 text-sm leading-7 text-[#564240]">
+                Investigar la historia de los antiguos cines, localizar sus
+                espacios y recopilar fotografías, documentos, carteles y
+                testimonios que permitan reconstruir su pasado.
               </p>
-              <div className="flex flex-wrap gap-x-5 gap-y-2 pt-2 text-xs text-[#fef9ee]/80">
-                <span>✓ Digitalización in situ</span>
-                <span>✓ Devolución garantizada en 48h</span>
-                <span>✓ Atribución en catálogo público</span>
+
+              <Link
+                href="/cines-con-historia"
+                className="mt-8 flex items-center justify-between border-t border-[#E7D9C9] pt-5 text-[10px] font-semibold uppercase tracking-widest text-[#500606] hover:text-[#805603]"
+              >
+                Explorar los cines
+                <ArrowRight size={17} />
+              </Link>
+            </article>
+
+            <article className="flex flex-col border border-[#E7D9C9] bg-[#F8F3E8] p-7 transition-shadow hover:shadow-md md:p-8">
+              <div className="mb-9 flex items-center justify-between">
+                <span className="font-serif text-5xl text-[#500606]/40">02</span>
+                <MapPin size={25} className="text-[#805603]" />
               </div>
-            </div>
-            <div className="flex flex-col gap-3 lg:col-span-4">
-              <a href="/contacto" className="flex items-center justify-center gap-2 rounded bg-[#fef9ee] px-5 py-4 text-center text-xs font-bold uppercase tracking-wider text-[#500606] shadow-md transition-colors hover:bg-[#ede8dd]">
-                <span aria-hidden="true">↥</span> APORTAR MATERIAL AL ARCHIVO
-              </a>
-              <a href="/cines-con-historia" className="flex items-center justify-center gap-2 rounded px-5 py-3 text-center text-xs font-semibold uppercase tracking-wider text-[#fef9ee] transition-colors hover:bg-white/10">
-                CONSULTAR MAPA DE SALAS REGISTRADAS <span aria-hidden="true">→</span>
-              </a>
-            </div>
+
+              <h3 className="font-serif text-2xl text-[#500606]">
+                Activar los espacios
+              </h3>
+
+              <p className="mt-5 flex-1 text-sm leading-7 text-[#564240]">
+                Promover el encuentro entre cine y espacio público mediante
+                actividades y proyecciones que acerquen la cultura a las
+                calles, plazas y barrios.
+              </p>
+
+              <Link
+                href="/servicios"
+                className="mt-8 flex items-center justify-between border-t border-[#E7D9C9] pt-5 text-[10px] font-semibold uppercase tracking-widest text-[#500606] hover:text-[#805603]"
+              >
+                Conocer los servicios
+                <ArrowRight size={17} />
+              </Link>
+            </article>
+
+            <article className="flex flex-col border border-[#E7D9C9] bg-[#F8F3E8] p-7 transition-shadow hover:shadow-md md:p-8">
+              <div className="mb-9 flex items-center justify-between">
+                <span className="font-serif text-5xl text-[#500606]/40">03</span>
+                <Lightbulb size={25} className="text-[#805603]" />
+              </div>
+
+              <h3 className="font-serif text-2xl text-[#500606]">
+                Compartir y aprender
+              </h3>
+
+              <p className="mt-5 flex-1 text-sm leading-7 text-[#564240]">
+                Crear oportunidades para compartir recuerdos, acercarse a la
+                historia del cine y transmitir conocimientos sobre su
+                patrimonio cultural y técnico.
+              </p>
+
+              <Link
+                href="/archivo-abierto"
+                className="mt-8 flex items-center justify-between border-t border-[#E7D9C9] pt-5 text-[10px] font-semibold uppercase tracking-widest text-[#500606] hover:text-[#805603]"
+              >
+                Compartir un recuerdo
+                <ArrowRight size={17} />
+              </Link>
+            </article>
+
           </div>
         </div>
       </section>
 
-      {/* Archival colophon: kept as part of the page body, not the site footer */}
-      <section className="px-5 pb-8 sm:px-8 lg:px-14">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-3 rounded bg-[#ede8dd] px-5 py-4 text-center font-sans text-[10px] tracking-wider text-[#564240] md:flex-row md:text-left">
-          <span>PROYECTO DE RESCATE ANALÓGICO • DEPÓSITO CULTURAL N° M-39201-2021</span>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <span>MEMORIA VECINAL</span><span>•</span>
-            <span>PROYECCIÓN POPULAR</span><span>•</span>
-            <span className="font-bold text-[#500606]">ACCESO PÚBLICO IRRENUNCIABLE</span>
+      {/* LLAMAMIENTO AL ARCHIVO */}
+      <section className="px-6 py-10 md:px-12 md:py-16">
+        <div className="relative mx-auto max-w-7xl overflow-hidden bg-[#500606] px-7 py-14 text-white md:px-14 md:py-20">
+
+          <div className="absolute -right-20 -top-24 h-80 w-80 rounded-full bg-[#805603]/20 blur-3xl" />
+
+          <div className="relative z-10 grid items-center gap-10 lg:grid-cols-12">
+
+            <div className="lg:col-span-8">
+              <div className="mb-6 flex items-center gap-3 text-[#F6BD67]">
+                <Heart size={19} />
+                <span className="text-[10px] font-semibold uppercase tracking-[0.22em]">
+                  Archivo abierto · Memoria colectiva
+                </span>
+              </div>
+
+              <h2 className="max-w-3xl font-serif text-4xl leading-tight md:text-5xl">
+                ¿Guardas algún recuerdo de los antiguos cines de tu barrio?
+              </h2>
+
+              <p className="mt-6 max-w-2xl text-sm leading-7 text-white/80 md:text-base">
+                Una fotografía, una entrada, un programa de mano o una historia
+                personal pueden ayudarnos a reconstruir la memoria de aquellos
+                espacios. Nos gustaría conocerla.
+              </p>
+            </div>
+
+            <div className="lg:col-span-4">
+              <Link
+                href="/archivo-abierto"
+                className="group flex w-full items-center justify-between bg-[#FEF9EE] px-6 py-5 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#500606] transition-colors hover:bg-[#F2EDE2]"
+              >
+                Compartir mi recuerdo
+                <ArrowRight
+                  size={18}
+                  className="transition-transform group-hover:translate-x-1"
+                />
+              </Link>
+            </div>
+
           </div>
         </div>
       </section>
+
+      {/* FORMULARIO DE CONTACTO */}
+      <section id="contacto" className="bg-[#F2EDE2] px-6 py-20 md:px-12 md:py-28">
+        <div className="mx-auto max-w-7xl">
+
+          <div className="grid gap-14 lg:grid-cols-12">
+
+            {/* INTRODUCCIÓN */}
+            <div className="lg:col-span-4">
+              <div className="mb-6 flex items-center gap-3">
+                <span className="h-px w-8 bg-[#805603]" />
+                <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#805603]">
+                  Estamos aquí
+                </span>
+              </div>
+
+              <h2 className="font-serif text-4xl leading-tight text-[#500606] md:text-5xl">
+                Hablemos de
+                <br />
+                <span className="italic">cine y memoria.</span>
+              </h2>
+
+              <p className="mt-7 text-sm leading-7 text-[#564240]">
+                ¿Quieres conocer mejor el proyecto, proponer una colaboración,
+                compartir una idea o preguntarnos algo? Nos encantará leerte.
+              </p>
+
+              <div className="mt-10 space-y-5 border-t border-[#D9CBB9] pt-7">
+
+                <div className="flex items-start gap-4">
+                  <Mail size={19} className="mt-1 shrink-0 text-[#805603]" />
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-widest text-[#805603]">
+                      Correo electrónico
+                    </p>
+                    <p className="mt-1 text-sm text-[#564240]">
+                      Escríbenos a través del formulario.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <MessageCircle size={19} className="mt-1 shrink-0 text-[#805603]" />
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-widest text-[#805603]">
+                      Colaboraciones
+                    </p>
+                    <p className="mt-1 text-sm leading-6 text-[#564240]">
+                      Estamos abiertos a propuestas relacionadas con la
+                      memoria cinematográfica y la cultura de barrio.
+                    </p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            {/* FORMULARIO */}
+            <div className="lg:col-span-8">
+
+              {submitted ? (
+                <div className="flex min-h-[430px] flex-col items-center justify-center border border-[#E7D9C9] bg-white px-7 py-14 text-center">
+
+                  <CheckCircle2 size={48} className="text-[#500606]" />
+
+                  <h3 className="mt-7 font-serif text-3xl text-[#500606]">
+                    Gracias por escribirnos.
+                  </h3>
+
+                  <p className="mt-4 max-w-md text-sm leading-7 text-[#564240]">
+                    Mensaje registrado con éxito. Nos pondremos en contacto contigo lo antes posible.
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setForm({
+                        name: "",
+                        email: "",
+                        subject: "",
+                        message: "",
+                      });
+                    }}
+                    className="mt-8 border border-[#500606] px-7 py-4 text-[10px] font-semibold uppercase tracking-widest text-[#500606] transition-colors hover:bg-[#500606] hover:text-white"
+                  >
+                    Enviar otro mensaje
+                  </button>
+
+                </div>
+              ) : (
+
+                <form
+                  onSubmit={handleSubmit}
+                  className="space-y-7 border border-[#E7D9C9] bg-[#FEF9EE] p-6 md:p-10"
+                >
+
+                  <div className="mb-2">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#805603]">
+                      Formulario de contacto
+                    </p>
+
+                    <h3 className="mt-3 font-serif text-2xl text-[#500606] md:text-3xl">
+                      Cuéntanos qué tienes en mente.
+                    </h3>
+                  </div>
+
+                  <div className="grid gap-6 sm:grid-cols-2">
+
+                    <div>
+                      <label
+                        htmlFor="contact-name"
+                        className="mb-3 block text-xs font-medium text-[#2A2420]"
+                      >
+                        Nombre
+                      </label>
+
+                      <input
+                        id="contact-name"
+                        type="text"
+                        required
+                        value={form.name}
+                        onChange={(e) =>
+                          setForm({ ...form, name: e.target.value })
+                        }
+                        placeholder="Tu nombre"
+                        className="form-input"
+                      />
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="contact-email"
+                        className="mb-3 block text-xs font-medium text-[#2A2420]"
+                      >
+                        Correo electrónico
+                      </label>
+
+                      <input
+                        id="contact-email"
+                        type="email"
+                        required
+                        value={form.email}
+                        onChange={(e) =>
+                          setForm({ ...form, email: e.target.value })
+                        }
+                        placeholder="tu@email.com"
+                        className="form-input"
+                      />
+                    </div>
+
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-subject"
+                      className="mb-3 block text-xs font-medium text-[#2A2420]"
+                    >
+                      Asunto
+                    </label>
+
+                    <select
+                      id="contact-subject"
+                      required
+                      value={form.subject}
+                      onChange={(e) =>
+                        setForm({ ...form, subject: e.target.value })
+                      }
+                      className="form-input"
+                    >
+                      <option value="" disabled>
+                        Selecciona un asunto
+                      </option>
+                      <option value="Informacion sobre el proyecto">
+                        Información sobre el proyecto
+                      </option>
+                      <option value="Propuesta de colaboracion">
+                        Propuesta de colaboración
+                      </option>
+                      <option value="Actividades y proyecciones">
+                        Actividades y proyecciones
+                      </option>
+                      <option value="Memoria cinematografica">
+                        Memoria cinematográfica
+                      </option>
+                      <option value="Otro asunto">
+                        Otro asunto
+                      </option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-message"
+                      className="mb-3 block text-xs font-medium text-[#2A2420]"
+                    >
+                      Tu mensaje
+                    </label>
+
+                    <textarea
+                      id="contact-message"
+                      required
+                      rows={7}
+                      value={form.message}
+                      onChange={(e) =>
+                        setForm({ ...form, message: e.target.value })
+                      }
+                      placeholder="Escribe aquí tu mensaje..."
+                      className="form-input"
+                    />
+                  </div>
+
+                  <div className="border-t border-[#E7D9C9] pt-6">
+                    <label className="flex cursor-pointer items-start gap-3">
+                      <input
+                        type="checkbox"
+                        required
+                        className="mt-1 h-4 w-4 accent-[#500606]"
+                      />
+
+                      <span className="text-xs leading-6 text-[#564240]">
+                        He leído y acepto la política de privacidad y el
+                        tratamiento de mis datos para gestionar esta consulta.
+                      </span>
+                    </label>
+
+                    <button
+                      type="submit"
+                      className="group mt-8 flex w-full items-center justify-between bg-[#500606] px-7 py-5 text-left text-[10px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#6E1D19] sm:w-auto sm:min-w-[260px]"
+                    >
+                      Enviar mensaje
+                      <Send
+                        size={17}
+                        className="transition-transform group-hover:translate-x-1"
+                      />
+                    </button>
+
+                    <p className="mt-4 text-[10px] leading-5 text-[#89726F]">
+                      El formulario es una versión visual de prueba y todavía
+                      no envía los datos a ningún servidor.
+                    </p>
+                  </div>
+
+                </form>
+              )}
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* CIERRE */}
+      <section className="px-6 py-20 text-center md:px-12 md:py-28">
+        <div className="mx-auto max-w-4xl">
+          <Clapperboard
+            size={30}
+            strokeWidth={1.2}
+            className="mx-auto mb-7 text-[#805603]"
+          />
+
+          <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#805603]">
+            Cine 4:3
+          </p>
+
+          <h2 className="mt-6 font-serif text-4xl leading-tight text-[#500606] md:text-6xl">
+            El cine vuelve a la calle.
+            <br />
+            <span className="italic">La memoria vuelve al barrio.</span>
+          </h2>
+
+          <p className="mx-auto mt-7 max-w-xl text-sm leading-7 text-[#564240]">
+            Porque recuperar la historia de nuestros cines también es una
+            forma de recuperar la historia de quienes los hicieron posibles.
+          </p>
+        </div>
+      </section>
+
     </main>
   );
 }

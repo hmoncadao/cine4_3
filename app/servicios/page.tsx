@@ -24,7 +24,13 @@ const services = [
   {
     number: "01",
     category: "MUNICIPIOS Y ESPACIOS PÚBLICOS",
-    title: "Cine al aire libre",
+    title: (
+      <>
+        Paquete 1:
+        <br />
+        Cine al aire libre
+      </>
+    ),
     description:
       "Devolvemos el cine a las plazas, patios y espacios públicos. Creamos experiencias cinematográficas colectivas que recuperan el encuentro entre vecinos y transforman los espacios cotidianos en lugares de cultura.",
     image: "/images/servicio-cine-aire-libre.jpg",
@@ -52,7 +58,14 @@ const services = [
   {
     number: "02",
     category: "EDUCACIÓN, ASOCIACIONES Y MAYORES",
-    title: "Cine, educación y memoria",
+
+    title: (
+    <>
+      Paquete 2:
+      <br />
+      Cine, educación y memoria
+    </>
+  ),
     description:
       "Utilizamos el cine como herramienta educativa y de conexión entre generaciones. Recuperamos historias, recuerdos y experiencias vinculadas a las antiguas salas cinematográficas y a la memoria de los barrios.",
     image: "/images/servicio-memoria.jpg",
@@ -76,7 +89,13 @@ const services = [
   {
     number: "03",
     category: "EMPRESAS, ENTIDADES Y COLECTIVOS",
-    title: "Eventos culturales y privados",
+    title: (
+      <>
+        Paquete 3:
+        <br />
+        Eventos culturales y privados
+      </>
+    ),
     description:
       "Diseñamos propuestas audiovisuales para encuentros, celebraciones y eventos especiales. Adaptamos cada experiencia al espacio, al público y a la identidad de cada proyecto.",
     image: "/images/servicio-eventos.jpg",
@@ -292,15 +311,17 @@ export default function ServiciosPage() {
                         </div>
                       ))}
                     </div>
+                    
+                  
 
-                    {/* DESPLEGABLE INDEPENDIENTE */}
-                    <button
-                      type="button"
-                      onClick={() => toggleService(index)}
-                      aria-expanded={isOpen}
-                      aria-controls={`service-includes-${index}`}
-                      className="mt-auto flex w-full items-center justify-between border-t border-[#E7E0D4] pt-5 text-left text-[10px] font-semibold uppercase tracking-widest text-[#500606] transition-colors hover:text-[#805603]"
-                    >
+                  {/* DESPLEGABLE INDEPENDIENTE */}
+                  <button
+                    type="button"
+                    onClick={() => toggleService(index)}
+                    aria-expanded={isOpen}
+                    aria-controls={`service-includes-${index}`}
+                    className="mt-auto flex w-full items-center justify-between border-t border-[#E7E0D4] pt-5 text-left text-[10px] font-semibold uppercase tracking-widest text-[#500606] transition-colors hover:text-[#805603]"
+                                      >
                       ¿Qué incluye este paquete?
                       <ChevronDown
                         size={17}
@@ -309,6 +330,7 @@ export default function ServiciosPage() {
                         }`}
                       />
                     </button>
+
 
                     {isOpen && (
                       <div
@@ -344,9 +366,30 @@ export default function ServiciosPage() {
                 </article>
               );
             })}
+            
           </div>
+
+          
+          
+{/* BOTÓN GENERAL DE CONTACTO: DEBAJO DE LAS TRES TARJETAS */}
+          <div className="mt-9 flex justify-center">
+            <Link
+              href="/contacto"
+              className="group inline-flex min-w-[280px] items-center justify-between gap-8 bg-[#500606] px-8 py-5 text-left text-[11px] font-semibold uppercase tracking-[0.15em] text-white transition-all duration-300 hover:bg-[#6E1D19]"
+            >
+              ¿Te interesa? ¡CONTACTA!
+              <ArrowRight
+                size={18}
+                className="shrink-0 transition-transform duration-300 group-hover:translate-x-1"
+              />
+            </Link>
+          </div>
+
         </div>
+
       </section>
+
+      
 
       {/* SECCIÓN 3: PROYECTOS A MEDIDA */}
       <section className="bg-[#500606] px-5 py-16 text-[#FEF9EE] md:px-10 lg:px-16 lg:py-24">

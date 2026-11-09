@@ -238,7 +238,7 @@ export default function Footer() {
         <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-3 px-4 py-4 sm:px-6 md:flex-row lg:px-10">
 
           <p className="font-sans text-[10px] text-[#564240]">
-            © {new Date().getFullYear()} Cine 4:3. Todos los
+            © 2026. Cine 4:3. Todos los
             derechos reservados.
           </p>
 
