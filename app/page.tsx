@@ -26,7 +26,7 @@ const projectAreas = [
   {
     number: "02",
     icon: Film,
-    title: "El cine vuelve a la calle",
+    title: "El cine vuelve a los barrios",
     description:
       "Acercamos el cine a los espacios públicos mediante proyecciones y actividades culturales que convierten las plazas en lugares de encuentro.",
     link: "/cartelera",
@@ -60,24 +60,34 @@ export default function Home() {
               </span>
             </div>
 
-            <h1 className="max-w-4xl font-serif text-5xl font-normal leading-[1.08] tracking-tight text-[#500606] sm:text-6xl lg:text-7xl xl:text-[82px]">
-              El cine vuelve
-              <br />
-              <span className="italic text-[#2A2420]">
-                a la calle.
-              </span>
-            </h1>
+            {/* IDENTIDAD Y TITULAR */}
+            <div className="mb-7 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-7">
+
+              {/* LOGO */}
+              <div className="flex shrink-0 items-center justify-center border-r border-[#DCCFC0] pr-5 sm:pr-7">
+                <img
+                  src="/images/logo.svg"
+                  alt="Cine 4:3"
+                  className="h-auto w-[105px] object-contain sm:w-[125px] lg:w-[145px]"
+                />
+              </div>
+
+              {/* TITULAR */}
+              <h1 className="max-w-4xl font-serif text-5xl font-normal leading-[1.08] tracking-tight text-[#500606] sm:text-6xl lg:text-7xl xl:text-[82px]">
+                El cine vuelve
+                <br />
+                <span className="italic text-[#2A2420]">
+                  a los barrios.
+                </span>
+              </h1>
+
+            </div>
 
             <p className="mt-7 max-w-2xl text-base leading-8 text-[#564240] sm:text-lg">
-              Los cines de barrio de Granada desaparecieron, transformándose en 
-              supermercados y garajes. Esto provochó la pérdida de espacios de encuentro. 
-              Existe una urgencia por acabar con el aislamiento social y la
-              Revivimos la memoria de los antiguos cines de barrio y
-              reivindicamos el cine como una experiencia cultural
-              compartida. Queremos recuperar historias, acercar la
-              cultura a los espacios públicos y volver a encontrarnos
-              alrededor de una pantalla para acabar con el aislamiento y 
-              la soledad, especialmente de personas de la tercera edad.
+              Los cines de barrio de Granada desaparecieron, transformándose en supermercados o garajes y provocando la pérdida de espacios de encuentro. 
+              Existe una urgencia por acabar con el aislamiento social y la soledad de la tercera edad. Nuestra intención es hacer que vuelvan, devolver 
+              la vida a los barrios con el cine buscando la reunión del vecindario y llenar de cultura las calles. 
+
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -172,10 +182,9 @@ export default function Home() {
 
           <div className="lg:col-span-7">
             <p className="text-base leading-8 text-[#564240]">
-              Durante décadas, los cines fueron mucho más que lugares
-              donde ver películas. Eran espacios de encuentro, de
-              conversación y de vida compartida. Formaban parte de la
-              identidad de nuestras calles.
+              Cada barrio tuvo su cine y una historia detrás de ellos.
+              Hemos preguntado a vecinos su experiencia en los antiguos cines de barrio, 
+              sus testimonios nostálgicos no dejan indiferente a nadie. 
             </p>
 
             <p className="mt-5 text-base leading-8 text-[#564240]">
@@ -315,59 +324,87 @@ export default function Home() {
       </section>
 
       {/* PARTICIPA */}
-      <section
-        id="participa"
-        className="px-5 py-20 sm:px-8 lg:px-12 lg:py-24"
-      >
-        <div className="mx-auto grid max-w-[1200px] gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-7">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#805603]">
-              Archivo y memoria colectiva
-            </span>
 
-            <h2 className="mt-4 font-serif text-4xl leading-tight text-[#500606] sm:text-5xl">
-              ¿Conservas recuerdos de los antiguos cines?
-            </h2>
 
-            <p className="mt-6 max-w-2xl text-base leading-8 text-[#564240]">
-              Fotografías, entradas, programas de mano, carteles o
-              recuerdos personales. Cada aportación puede ayudarnos
-              a reconstruir una parte de la historia cinematográfica
-              de nuestros barrios.
-            </p>
+{/* PARTICIPA */}
+<section
+  id="participa"
+  className="px-5 py-20 sm:px-8 lg:px-12 lg:py-24"
+>
+  <div className="mx-auto grid max-w-[1200px] items-center gap-10 lg:grid-cols-12 lg:gap-12">
 
-            <p className="mt-4 max-w-2xl text-base leading-8 text-[#564240]">
-              Nos gustaría conocer tu historia y seguir construyendo
-              una memoria compartida.
-            </p>
-          </div>
+    {/* TITULAR Y DETALLES */}
+    <div className="lg:col-span-7">
+      <h2 className="max-w-2xl font-serif text-4xl leading-[1.15] text-[#500606] sm:text-5xl lg:text-6xl">
+        ¿Conservas recuerdos
+        <span className="block italic text-[#2A2420]">
+          de los antiguos cines?
+        </span>
+      </h2>
 
-          <div className="lg:col-span-5">
-            <div className="rounded-lg bg-[#2A2420] p-8 text-[#FEF9EE] shadow-xl sm:p-10">
-              <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-[#500606] text-[#F6BD67]">
-                <Camera size={26} strokeWidth={1.5} />
-              </div>
+      {/* ELEMENTOS VISUALES */}
+      <div className="mt-12 grid max-w-lg grid-cols-3 border-y border-[#E2D8C9] py-6">
 
-              <h3 className="font-serif text-3xl">
-                Tu recuerdo también forma parte de la historia.
-              </h3>
-
-              <p className="mt-4 text-sm leading-7 text-[#E7E2D7]">
-                Ponte en contacto con nosotros y cuéntanos qué
-                conservas o qué recuerdas.
-              </p>
-
-              <Link
-                href="/compartir-recuerdos"
-                className="mt-8 inline-flex w-full items-center justify-center gap-3 rounded bg-[#F6BD67] px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#2A2420] transition-colors hover:bg-[#FEF9EE]"
-              >
-                Compartir un recuerdo
-                <ArrowRight size={17} />
-              </Link>
-            </div>
-          </div>
+        <div className="flex flex-col items-center gap-3 border-r border-[#E2D8C9] px-2 text-center">
+          <Camera size={25} strokeWidth={1.3} className="text-[#805603]" />
+          <span className="text-[9px] font-semibold uppercase tracking-[0.13em] text-[#564240]">
+            Fotografías
+          </span>
         </div>
-      </section>
+
+        <div className="flex flex-col items-center gap-3 border-r border-[#E2D8C9] px-2 text-center">
+          <Film size={25} strokeWidth={1.3} className="text-[#805603]" />
+          <span className="text-[9px] font-semibold uppercase tracking-[0.13em] text-[#564240]">
+            Entradas
+          </span>
+        </div>
+
+        <div className="flex flex-col items-center gap-3 px-2 text-center">
+          <BookOpen size={25} strokeWidth={1.3} className="text-[#805603]" />
+          <span className="text-[9px] font-semibold uppercase tracking-[0.13em] text-[#564240]">
+            Programas
+          </span>
+        </div>
+
+      </div>
+    </div>
+
+    {/* TARJETA */}
+    <div className="lg:col-span-5">
+      <div className="relative overflow-hidden rounded-sm border border-[#4B4038] bg-[#2A2420] p-8 text-[#FEF9EE] shadow-lg sm:p-10">
+
+        <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full border border-[#F6BD67]/20" />
+        <div className="absolute -right-4 -top-4 h-24 w-24 rounded-full border border-[#F6BD67]/15" />
+
+        <div className="relative z-10">
+          <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-full border border-[#F6BD67]/30 bg-[#500606] text-[#F6BD67]">
+            <Camera size={25} strokeWidth={1.4} />
+          </div>
+
+          <h3 className="font-serif text-3xl leading-tight">
+            Tu recuerdo también forma parte de la historia.
+          </h3>
+
+          <p className="mt-4 text-sm leading-7 text-[#E7E2D7]">
+            Ponte en contacto con nosotros y cuéntanos qué
+            conservas o qué recuerdas.
+          </p>
+
+          <Link
+            href="/compartir-recuerdos"
+            className="mt-8 inline-flex w-full items-center justify-center gap-3 rounded-sm bg-[#F6BD67] px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] text-[#2A2420] transition-colors hover:bg-[#FEF9EE]"
+          >
+            Compartir un recuerdo
+            <ArrowRight size={17} />
+          </Link>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
 
       {/* CONTACTO FINAL */}
       <section className="bg-[#500606] px-5 py-16 text-center text-[#FEF9EE] sm:px-8 sm:py-20 lg:px-12">

@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation";
 const navigation = [
   { href: "/", label: "Inicio" },
   { href: "/quienes-somos", label: "Quiénes somos" },
-  { href: "/cartelera", label: "Cartelera", tag: "VIVO" },
+  { href: "/cartelera", label: "Cartelera", tag: "NUEVO" },
   { href: "/cines-con-historia", label: "Cines con historia" },
   { href: "/servicios", label: "Servicios" },
 ];
@@ -89,7 +89,7 @@ export default function Header() {
           {/* Contacto y menú móvil */}
           <div className="flex shrink-0 items-center gap-3">
             <Link
-              href="/contacto"
+              href="quienes-somos#contacto"
               className="hidden items-center gap-2 rounded-full bg-[#6E1D19] px-5 py-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.12em] text-[#FEF9EE] transition-colors hover:bg-[#2A2420] sm:inline-flex"
             >
               Contacto

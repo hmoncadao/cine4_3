@@ -176,7 +176,7 @@ export default function QuienesSomosPage() {
                 </span>
 
                 <h3 className="mt-3 font-serif text-2xl text-[#500606]">
-                  Yeray Sierra Guerrero
+                  Natalia Moncada Ocaña
                 </h3>
 
                 <p className="mt-3 text-sm leading-6 text-[#564240]">

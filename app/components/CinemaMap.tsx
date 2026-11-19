@@ -21,7 +21,7 @@ html: `
     box-shadow:0 2px 8px #0003;
     font-size:12px;
     font-weight:bold;
-">🎬</div>
+"></div>
 `,
 iconSize: [34, 34],
 iconAnchor: [17, 17],

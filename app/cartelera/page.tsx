@@ -142,7 +142,7 @@ const movies = [
     year: "1999",
     country: "Estados Unidos",
     duration: "139 min",
-    image: "/images/peliculas/el-club-de-la-lucha.jpeg",
+    image: "/images/peliculas/el-club-de-la-lucha.jpg",
   },
 ];
 
@@ -188,32 +188,6 @@ export default function CarteleraPage() {
             </div>
 
           </div>
-        </div>
-      </section>
-
-      {/* INTRODUCCIÓN */}
-      <section className="mx-auto max-w-7xl px-6 py-16 md:px-12 md:py-20">
-
-        <div className="grid gap-8 md:grid-cols-[1fr_1fr] md:items-end">
-
-          <div>
-            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#805603]">
-              Nuestra selección
-            </p>
-
-            <h2 className="font-serif text-4xl leading-tight text-[#500606] md:text-5xl">
-              Historias que
-              <br />
-              merecen volver.
-            </h2>
-          </div>
-
-          <p className="max-w-lg text-sm leading-7 text-[#564240] md:justify-self-end">
-            Este espacio reúne películas que forman parte de la historia
-            del cine. Una selección abierta que irá creciendo con nuevas
-            propuestas, ciclos y encuentros cinematográficos.
-          </p>
-
         </div>
       </section>
 
