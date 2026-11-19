@@ -82,10 +82,8 @@ export default function QuienesSomosPage() {
               </h1>
 
               <p className="mt-9 max-w-2xl text-lg leading-8 text-[#564240] md:text-xl">
-                Cine 4:3 nace de una idea: recuperar la memoria de los antiguos
-                cines y reconocer el papel que tuvieron en la vida de nuestros
-                barrios. Queremos volver a mirar esos espacios, escuchar sus
-                historias y acercar el cine a la comunidad.
+                Cine 4:3 nace de una idea: recuperar la memoria de los antiguos cines y devolver la cultura y el cine a nuestros barrios, 
+                llevándolos a esos espacios y poder reunir a todo tipo de público. 
               </p>
 
               <div className="mt-10 flex flex-wrap gap-4">
@@ -108,25 +106,6 @@ export default function QuienesSomosPage() {
                 </Link>
               </div>
             </div>
-
-            <div className="bg-[#F8F3E8] p-7 lg:col-span-4 lg:p-8">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#805603]">
-                Nuestra mirada
-              </span>
-
-              <p className="mt-6 font-serif text-2xl leading-relaxed text-[#500606] md:text-3xl">
-                El cine es mucho más que una pantalla: es un lugar de encuentro,
-                recuerdos compartidos y vida de barrio.
-              </p>
-
-              <div className="mt-8 border-t border-[#E7D9C9] pt-5">
-                <span className="text-xs leading-6 text-[#564240]">
-                  Un proyecto para recuperar historias, espacios y experiencias
-                  vinculadas a la cultura cinematográfica.
-                </span>
-              </div>
-            </div>
-
           </div>
         </div>
       </section>
@@ -150,9 +129,9 @@ export default function QuienesSomosPage() {
             </div>
 
             <p className="max-w-md text-sm leading-7 text-[#564240]">
-              Un equipo unido por el interés en el cine, la cultura y la memoria
-              de nuestros barrios. Cinco miradas que trabajan para devolver
-              protagonismo a las salas y a sus historias.
+              Somos un equipo formado por alumnos de Turismo y Finanzas y Contabilidad. Tras ver la falta de cines de barrio, 
+              y la gran aportación que haría a nuestra sociedad, nos reunimos para solucionar el aislamiento social 
+              y ofrecer actividades para que todo tipo de edades pueda reunirse
             </p>
           </div>
 
@@ -295,257 +274,6 @@ export default function QuienesSomosPage() {
             </article>
 
           </div>
-
-          {/* CIERRE */}
-          <div className="mt-12 border-t border-[#DCCFBE] pt-8">
-            <p className="font-serif text-xl italic text-[#500606]">
-              Cinco personas, una misma pasión: mantener viva la memoria del cine.
-            </p>
-          </div>
-
-        </div>
-      </section>
-
-
-      {/* IMAGEN Y MEMORIA */}
-      <section className="bg-[#F8F3E8] px-6 py-20 md:px-12 md:py-28">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-12">
-
-          <div className="lg:col-span-5">
-            <div className="mb-6 flex items-center gap-3">
-              <Archive size={19} className="text-[#805603]" />
-              <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#805603]">
-                Memoria cinematográfica
-              </span>
-            </div>
-
-            <h2 className="font-serif text-4xl leading-tight text-[#500606] md:text-5xl">
-              Cada cine guarda
-              <br />
-              <span className="italic">una historia.</span>
-            </h2>
-
-            <div className="mt-8 space-y-5 text-base leading-8 text-[#564240]">
-              <p>
-                Durante décadas, las salas de cine fueron lugares esenciales
-                para la vida social y cultural de los barrios. En ellas se
-                compartían películas, encuentros, primeras citas y recuerdos
-                que todavía permanecen en la memoria de muchas personas.
-              </p>
-
-              <p>
-                Con el paso del tiempo, muchos de aquellos espacios cerraron,
-                cambiaron de uso o desaparecieron. Sin embargo, su historia
-                continúa viva en las fotografías, los documentos y los relatos
-                de quienes los conocieron.
-              </p>
-
-              <p>
-                Cine 4:3 quiere contribuir a recuperar ese patrimonio y hacerlo
-                accesible a nuevas generaciones.
-              </p>
-            </div>
-          </div>
-
-          <div className="lg:col-span-7">
-            <div className="relative overflow-hidden bg-[#2A2420]">
-              <img
-                src="/images/cine-historico.jpg"
-                alt="Imagen de un antiguo cine"
-                className="aspect-[4/3] w-full object-cover sepia-[0.15]"
-              />
-
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#1D1C15]/80 to-transparent p-6 md:p-8">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F6BD67]">
-                  Archivo · Patrimonio · Comunidad
-                </p>
-                <p className="mt-2 font-serif text-2xl text-white md:text-3xl">
-                  La memoria también se proyecta.
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-4 flex items-center justify-between text-[10px] uppercase tracking-[0.15em] text-[#89726F]">
-              <span>Cine 4:3 · Archivo visual</span>
-              <span>Granada</span>
-            </div>
-          </div>
-
-        </div>
-      </section>
-
-      {/* MANIFIESTO */}
-      <section className="px-6 py-20 md:px-12 md:py-32">
-        <div className="mx-auto max-w-7xl">
-
-          <div className="grid gap-12 lg:grid-cols-12">
-
-            <div className="lg:col-span-4">
-              <div className="flex items-center gap-3">
-                <BookOpen size={19} className="text-[#805603]" />
-                <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#805603]">
-                  Nuestra filosofía
-                </span>
-              </div>
-
-              <h2 className="mt-6 font-serif text-4xl leading-tight text-[#500606] md:text-5xl">
-                El cine pertenece
-                <span className="italic"> a todos.</span>
-              </h2>
-
-              <p className="mt-7 text-sm leading-7 text-[#564240]">
-                Defendemos una cultura cinematográfica cercana, participativa
-                y conectada con la historia de los lugares que habitamos.
-              </p>
-            </div>
-
-            <div className="lg:col-span-8">
-              <div className="space-y-7 text-base leading-8 text-[#564240] md:text-lg">
-                <p>
-                  El cine fue durante mucho tiempo una experiencia colectiva.
-                  Las salas formaban parte del paisaje cotidiano: estaban
-                  presentes en las calles, en las conversaciones y en la
-                  identidad de los barrios.
-                </p>
-
-                <p>
-                  Recuperar su memoria significa también recuperar una parte
-                  de nuestra historia social. Significa reconocer los espacios
-                  que compartimos y las experiencias que nos unen a través del
-                  tiempo.
-                </p>
-
-                <div className="relative my-10 overflow-hidden bg-[#F2EDE2] p-8 md:p-12">
-                  <span className="absolute right-5 top-0 font-serif text-[130px] leading-none text-[#500606]/10">
-                    ”
-                  </span>
-
-                  <p className="relative z-10 font-serif text-2xl italic leading-relaxed text-[#500606] md:text-3xl">
-                    «Revivir el barrio a través del cine es volver a encontrarnos
-                    con los lugares, las historias y las personas que forman
-                    parte de nuestra memoria.»
-                  </p>
-
-                  <div className="relative z-10 mt-8 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#805603]">
-                    <span className="h-px w-8 bg-[#805603]" />
-                    Cine 4:3
-                  </div>
-                </div>
-
-                <p>
-                  Por eso apostamos por investigar, documentar y compartir.
-                  Queremos que la memoria de los antiguos cines no quede
-                  limitada a los recuerdos individuales, sino que pueda
-                  convertirse en un patrimonio común.
-                </p>
-
-                <p>
-                  También creemos en la capacidad del cine para transformar
-                  los espacios cotidianos en lugares de encuentro. Una
-                  proyección puede recuperar una plaza, activar una calle y
-                  generar nuevas relaciones entre vecinos.
-                </p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* TRES EJES */}
-      <section className="px-6 py-20 md:px-12 md:py-28">
-        <div className="mx-auto max-w-7xl">
-
-          <div className="mb-12">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#805603]">
-              Nuestra forma de trabajar
-            </span>
-
-            <h2 className="mt-4 font-serif text-4xl leading-tight text-[#500606] md:text-5xl">
-              Tres caminos,
-              <br />
-              <span className="italic">una misma memoria.</span>
-            </h2>
-          </div>
-
-          <div className="grid gap-6 md:grid-cols-3">
-
-            <article className="flex flex-col border border-[#E7D9C9] bg-[#F8F3E8] p-7 transition-shadow hover:shadow-md md:p-8">
-              <div className="mb-9 flex items-center justify-between">
-                <span className="font-serif text-5xl text-[#500606]/40">01</span>
-                <Archive size={25} className="text-[#805603]" />
-              </div>
-
-              <h3 className="font-serif text-2xl text-[#500606]">
-                Investigar y conservar
-              </h3>
-
-              <p className="mt-5 flex-1 text-sm leading-7 text-[#564240]">
-                Investigar la historia de los antiguos cines, localizar sus
-                espacios y recopilar fotografías, documentos, carteles y
-                testimonios que permitan reconstruir su pasado.
-              </p>
-
-              <Link
-                href="/cines-con-historia"
-                className="mt-8 flex items-center justify-between border-t border-[#E7D9C9] pt-5 text-[10px] font-semibold uppercase tracking-widest text-[#500606] hover:text-[#805603]"
-              >
-                Explorar los cines
-                <ArrowRight size={17} />
-              </Link>
-            </article>
-
-            <article className="flex flex-col border border-[#E7D9C9] bg-[#F8F3E8] p-7 transition-shadow hover:shadow-md md:p-8">
-              <div className="mb-9 flex items-center justify-between">
-                <span className="font-serif text-5xl text-[#500606]/40">02</span>
-                <MapPin size={25} className="text-[#805603]" />
-              </div>
-
-              <h3 className="font-serif text-2xl text-[#500606]">
-                Activar los espacios
-              </h3>
-
-              <p className="mt-5 flex-1 text-sm leading-7 text-[#564240]">
-                Promover el encuentro entre cine y espacio público mediante
-                actividades y proyecciones que acerquen la cultura a las
-                calles, plazas y barrios.
-              </p>
-
-              <Link
-                href="/servicios"
-                className="mt-8 flex items-center justify-between border-t border-[#E7D9C9] pt-5 text-[10px] font-semibold uppercase tracking-widest text-[#500606] hover:text-[#805603]"
-              >
-                Conocer los servicios
-                <ArrowRight size={17} />
-              </Link>
-            </article>
-
-            <article className="flex flex-col border border-[#E7D9C9] bg-[#F8F3E8] p-7 transition-shadow hover:shadow-md md:p-8">
-              <div className="mb-9 flex items-center justify-between">
-                <span className="font-serif text-5xl text-[#500606]/40">03</span>
-                <Lightbulb size={25} className="text-[#805603]" />
-              </div>
-
-              <h3 className="font-serif text-2xl text-[#500606]">
-                Compartir y aprender
-              </h3>
-
-              <p className="mt-5 flex-1 text-sm leading-7 text-[#564240]">
-                Crear oportunidades para compartir recuerdos, acercarse a la
-                historia del cine y transmitir conocimientos sobre su
-                patrimonio cultural y técnico.
-              </p>
-
-              <Link
-                href="/archivo-abierto"
-                className="mt-8 flex items-center justify-between border-t border-[#E7D9C9] pt-5 text-[10px] font-semibold uppercase tracking-widest text-[#500606] hover:text-[#805603]"
-              >
-                Compartir un recuerdo
-                <ArrowRight size={17} />
-              </Link>
-            </article>
-
-          </div>
         </div>
       </section>
 
@@ -614,10 +342,7 @@ export default function QuienesSomosPage() {
                 <span className="italic">cine y memoria.</span>
               </h2>
 
-              <p className="mt-7 text-sm leading-7 text-[#564240]">
-                ¿Quieres conocer mejor el proyecto, proponer una colaboración,
-                compartir una idea o preguntarnos algo? Nos encantará leerte.
-              </p>
+
 
               <div className="mt-10 space-y-5 border-t border-[#D9CBB9] pt-7">
 
@@ -695,7 +420,7 @@ export default function QuienesSomosPage() {
                     </p>
 
                     <h3 className="mt-3 font-serif text-2xl text-[#500606] md:text-3xl #contacto">
-                      Cuéntanos qué tienes en mente.
+                      Cuéntanos tu propuesta. 
                     </h3>
                   </div>
 
@@ -843,33 +568,6 @@ export default function QuienesSomosPage() {
           </div>
         </div>
       </section>
-
-      {/* CIERRE */}
-      <section className="px-6 py-20 text-center md:px-12 md:py-28">
-        <div className="mx-auto max-w-4xl">
-          <Clapperboard
-            size={30}
-            strokeWidth={1.2}
-            className="mx-auto mb-7 text-[#805603]"
-          />
-
-          <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-[#805603]">
-            Cine 4:3
-          </p>
-
-          <h2 className="mt-6 font-serif text-4xl leading-tight text-[#500606] md:text-6xl">
-            El cine vuelve a la calle.
-            <br />
-            <span className="italic">La memoria vuelve al barrio.</span>
-          </h2>
-
-          <p className="mx-auto mt-7 max-w-xl text-sm leading-7 text-[#564240]">
-            Porque recuperar la historia de nuestros cines también es una
-            forma de recuperar la historia de quienes los hicieron posibles.
-          </p>
-        </div>
-      </section>
-
     </main>
   );
 }

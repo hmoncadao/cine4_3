@@ -1,18 +1,19 @@
 
 import Image from "next/image";
 
+
 const movies = [
   {
     title: "7 vírgenes",
     year: "2005",
     country: "España",
-    duration: "86 min",
+    duration: "88 min",
     image: "/images/peliculas/7-virgenes.jpeg",
   },
   {
     title: "La vida de Pi",
     year: "2012",
-    country: "España",
+    country: "Estados Unidos",
     duration: "127 min",
     image: "/images/peliculas/la-vida-de-pi.webp",
   },
@@ -27,31 +28,30 @@ const movies = [
     title: "La vida es bella",
     year: "1997",
     country: "Italia",
-    duration: "117 min",
+    duration: "116 min",
     image: "/images/peliculas/la-vida-es-bella.jpg",
   },
   {
     title: "Klaus",
     year: "2019",
     country: "España",
-    duration: "93 min",
+    duration: "96 min",
     image: "/images/peliculas/klaus.jpeg",
   },
- {
-    title: "La ciudad no es para mi",
+  {
+    title: "La ciudad no es para mí",
     year: "1966",
     country: "España",
-    duration: "96 min",
+    duration: "101 min",
     image: "/images/peliculas/la-ciudad-no-es-para-mi.jpeg",
   },
-    {
+  {
     title: "Los renglones torcidos de Dios",
     year: "2022",
     country: "España",
-    duration: "96 min",
+    duration: "154 min",
     image: "/images/peliculas/los-renglones-torcidos-de-dios.jpg",
   },
-
   {
     title: "La La Land",
     year: "2016",
@@ -87,8 +87,7 @@ const movies = [
     duration: "132 min",
     image: "/images/peliculas/parasitos.webp",
   },
-
-    {
+  {
     title: "El gran showman",
     year: "2017",
     country: "Estados Unidos",
@@ -119,15 +118,15 @@ const movies = [
   {
     title: "Interstellar",
     year: "2014",
-    country: "Estados Unidos / Reino Unido",
+    country: "Estados Unidos y Reino Unido",
     duration: "169 min",
     image: "/images/peliculas/interstellar.jpeg",
   },
-{
+  {
     title: "El show de Truman",
     year: "1998",
     country: "Estados Unidos",
-    duration: "103 min",
+    duration: "104 min",
     image: "/images/peliculas/el-show-de-truman.jpg",
   },
   {
@@ -145,6 +144,7 @@ const movies = [
     image: "/images/peliculas/el-club-de-la-lucha.jpg",
   },
 ];
+
 
 export default function CarteleraPage() {
   return (
@@ -207,12 +207,6 @@ export default function CarteleraPage() {
                 Películas destacadas
               </h2>
             </div>
-
-            <p className="max-w-xs text-xs leading-6 text-[#564240]">
-              Una selección de películas de diferentes épocas y
-              cinematografías.
-            </p>
-
           </div>
 
           {/* TARJETAS DE PELÍCULAS */}

@@ -1,7 +1,6 @@
 
 import Link from "next/link";
 import {
-  Disc3,
   Mail,
   ArrowRight,
 } from "lucide-react";
@@ -26,57 +25,7 @@ const collaborators = [
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#F8F3E8] text-[#1D1C15]">
-
-      {/* INSTITUCIONES VINCULADAS AL PROYECTO */}
-      <div className="border-b border-[#E7E2D7] bg-[#F2EDE2]">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-5 px-4 py-7 sm:px-6 lg:flex-row lg:items-center lg:gap-8 lg:px-10">
-
-          <h2 className="shrink-0 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[#805603]">
-            Instituciones vinculadas al proyecto
-          </h2>
-
-          <div className="grid flex-1 grid-cols-1 gap-3 sm:grid-cols-3">
-            {collaborators.map((item) => {
-              const isFeatured =
-                item.image.includes("ugr") ||
-                item.image.includes("granada-2031");
-
-              return (
-                <div
-                  key={item.title}
-                  className="flex min-h-[100px] items-center gap-4 rounded bg-[#FEF9EE] p-3 shadow-[0_1px_4px_rgba(0,0,0,0.02)]"
-                >
-                  <div
-                    className={`flex shrink-0 items-center justify-center ${
-                      isFeatured ? "h-16 w-24" : "h-12 w-16"
-                    }`}
-                  >
-                    <img
-                      src={item.image}
-                      alt={`Logo de ${item.title}`}
-                      className="h-full w-full object-contain"
-                    />
-                  </div>
-
-                  <div className="min-w-0">
-                    <p className="font-sans text-xs font-semibold leading-tight text-[#1D1C15]">
-                      {item.title}
-                    </p>
-
-                    {item.description && (
-                      <p className="mt-1 font-sans text-[10px] leading-snug text-[#564240]">
-                        {item.description}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-        </div>
-      </div>
+    <footer className="w-full border-t border-[#500606] bg-[#F8F3E8] text-[#1D1C15]">
 
       {/* CONTENIDO PRINCIPAL */}
       <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
@@ -109,7 +58,7 @@ export default function Footer() {
             </p>
 
             <span className="pt-1 font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-[#805603]">
-              Revivir el barrio a través del cine
+              © 2026. Cine 4:3. Todos los derechos reservados.
             </span>
           </div>
 
@@ -119,14 +68,12 @@ export default function Footer() {
               Contacto y redes
             </h3>
 
-            {/* Contacto */}
             <a
               href="mailto:cinecuatrotercios@gmail.com"
               className="group flex items-center justify-between gap-3 rounded bg-[#FEF9EE] p-4 transition-colors hover:bg-[#EDE8DD]"
             >
               <span className="flex items-center gap-3">
                 <Mail size={18} className="text-[#6E1D19]" />
-
                 <span className="font-sans text-sm text-[#1D1C15]">
                   Escríbenos
                 </span>
@@ -138,7 +85,6 @@ export default function Footer() {
               />
             </a>
 
-            {/* Instagram */}
             <a
               href="https://www.instagram.com/cine4tercios?cplk=b2JlMzZsM2lhNjkx"
               target="_blank"
@@ -225,7 +171,7 @@ export default function Footer() {
                 href="/compartir-recuerdos"
                 className="font-sans text-sm text-[#564240] transition-colors hover:text-[#6E1D19]"
               >
-                Compartir Recuerdos
+                Compartir recuerdos
               </Link>
             </div>
           </div>
@@ -233,40 +179,51 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* FRANJA INFERIOR */}
+      {/* INSTITUCIONES VINCULADAS AL PROYECTO */}
       <div className="border-t border-[#DCC0BD] bg-[#E7E2D7]">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-3 px-4 py-4 sm:px-6 md:flex-row lg:px-10">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 px-4 py-6 sm:px-6 md:flex-row lg:px-10">
 
-          <p className="font-sans text-[10px] text-[#564240]">
-            © 2026. Cine 4:3. Todos los
-            derechos reservados.
-          </p>
+          <h2 className="shrink-0 font-sans text-[11px] font-semibold uppercase tracking-[0.14em] text-[#805603]">
+            Instituciones vinculadas al proyecto
+          </h2>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 font-sans text-[10px] text-[#564240]">
-            <Link
-              href="/aviso-legal"
-              className="transition-colors hover:text-[#500606]"
-            >
-              Aviso legal
-            </Link>
+          <div className="grid w-full flex-1 grid-cols-1 gap-3 sm:grid-cols-3">
+            {collaborators.map((item) => {
+              const isFeatured =
+                item.image.includes("ugr") ||
+                item.image.includes("granada-2031");
 
-            <span className="text-[#805603]">•</span>
+              return (
+                <div
+                  key={item.title}
+                  className="flex min-h-[100px] items-center gap-4 rounded bg-[#FEF9EE] p-3 shadow-[0_1px_4px_rgba(0,0,0,0.02)]"
+                >
+                  <div
+                    className={`flex shrink-0 items-center justify-center ${
+                      isFeatured ? "h-16 w-24" : "h-12 w-16"
+                    }`}
+                  >
+                    <img
+                      src={item.image}
+                      alt={`Logo de ${item.title}`}
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
 
-            <Link
-              href="/politica-de-privacidad"
-              className="transition-colors hover:text-[#500606]"
-            >
-              Política de privacidad
-            </Link>
+                  <div className="min-w-0">
+                    <p className="font-sans text-xs font-semibold leading-tight text-[#1D1C15]">
+                      {item.title}
+                    </p>
 
-            <span className="text-[#805603]">•</span>
-
-            <Link
-              href="/quienes-somos#contacto"
-              className="transition-colors hover:text-[#500606]"
-            >
-              Contacto
-            </Link>
+                    {item.description && (
+                      <p className="mt-1 font-sans text-[10px] leading-snug text-[#564240]">
+                        {item.description}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
           </div>
 
         </div>

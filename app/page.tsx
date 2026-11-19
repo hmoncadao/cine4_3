@@ -205,69 +205,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ÁREAS DEL PROYECTO */}
-      <section className="px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
-        <div className="mx-auto max-w-[1440px]">
-          <div className="mb-12 max-w-2xl">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#805603]">
-              Qué hacemos
-            </span>
-
-            <h2 className="mt-4 font-serif text-4xl leading-tight text-[#500606] sm:text-5xl">
-              La memoria del cine, de nuevo en movimiento.
-            </h2>
-
-            <p className="mt-5 text-base leading-7 text-[#564240]">
-              Trabajamos en diferentes líneas para mantener vivo el
-              patrimonio cinematográfico y convertirlo en una
-              experiencia cultural abierta y compartida.
-            </p>
-          </div>
-
-          <div className="grid gap-5 md:grid-cols-3">
-            {projectAreas.map((area) => {
-              const Icon = area.icon;
-
-              return (
-                <article
-                  key={area.number}
-                  className="group flex flex-col rounded-lg border border-[#E7E2D7] bg-[#F8F3E8] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#DCC0BD] hover:shadow-lg sm:p-8"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="font-serif text-4xl text-[#DCC0BD]">
-                      {area.number}
-                    </span>
-
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#EDE8DD] text-[#6E1D19] transition-colors group-hover:bg-[#500606] group-hover:text-[#FEF9EE]">
-                      <Icon size={22} strokeWidth={1.5} />
-                    </div>
-                  </div>
-
-                  <h3 className="mt-8 font-serif text-2xl text-[#500606]">
-                    {area.title}
-                  </h3>
-
-                  <p className="mt-4 flex-1 text-sm leading-7 text-[#564240]">
-                    {area.description}
-                  </p>
-
-                  <Link
-                    href={area.link}
-                    className="mt-8 inline-flex items-center gap-2 border-t border-[#E7E2D7] pt-5 text-[10px] font-semibold uppercase tracking-[0.13em] text-[#500606] transition-colors hover:text-[#805603]"
-                  >
-                    {area.linkText}
-                    <ArrowRight
-                      size={15}
-                      className="transition-transform group-hover:translate-x-1"
-                    />
-                  </Link>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
       {/* CINES CON HISTORIA */}
       <section className="bg-[#F2EDE2] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
         <div className="mx-auto grid max-w-[1440px] items-center gap-10 lg:grid-cols-2">
@@ -405,38 +342,6 @@ export default function Home() {
 </section>
 
 
-
-      {/* CONTACTO FINAL */}
-      <section className="bg-[#500606] px-5 py-16 text-center text-[#FEF9EE] sm:px-8 sm:py-20 lg:px-12">
-        <div className="mx-auto max-w-3xl">
-          <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full border border-[#F6BD67]/40 text-[#F6BD67]">
-            <HeartHandshake size={27} strokeWidth={1.5} />
-          </div>
-
-          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#F6BD67]">
-            El cine es memoria compartida
-          </span>
-
-          <h2 className="mt-4 font-serif text-4xl leading-tight sm:text-5xl">
-            ¿Te gustaría formar parte de esta historia?
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#F2EDE2]">
-            Estamos abiertos a escuchar propuestas, recuperar
-            recuerdos y crear nuevas experiencias culturales.
-            Nos encantará saber de ti.
-          </p>
-
-          <Link
-            href="/contacto"
-            className="mt-8 inline-flex items-center gap-3 rounded bg-[#F6BD67] px-8 py-4 text-xs font-semibold uppercase tracking-[0.13em] text-[#2A2420] transition-colors hover:bg-[#FEF9EE]"
-          >
-            <Mail size={17} />
-            Contactar con el proyecto
-            <ArrowRight size={17} />
-          </Link>
-        </div>
-      </section>
 
     </main>
   );

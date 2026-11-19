@@ -446,7 +446,21 @@ export default function CinesConHistoriaPage() {
 
     return (
         <main className="bg-[#FEF9EE] text-[#2A2420]">
+            
+                        {/* FRANJA DE ARCHIVO */}
+            <div className="border-y border-[#500606]/10 bg-[#F8F3E8] px-5 py-3 sm:px-8 lg:px-12">
+                <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4">
+                    <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#564240]">
+                        <span className="h-2 w-2 rounded-full bg-[#500606]" />
+                        Archivo cinematográfico · Granada
+                    </div>
 
+                    <span className="hidden text-[10px] uppercase tracking-widest text-[#805603] sm:block">
+                        Memoria · Patrimonio · Ciudad
+                    </span>
+                </div>
+            </div>
+            
             {/* CABECERA EDITORIAL */}
             <section className="bg-[#F2EDE2] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
                 <div className="mx-auto max-w-[1440px]">
@@ -516,20 +530,6 @@ export default function CinesConHistoriaPage() {
                     </div>
                 </div>
             </section>
-
-            {/* FRANJA DE ARCHIVO */}
-            <div className="border-y border-[#500606]/10 bg-[#F8F3E8] px-5 py-3 sm:px-8 lg:px-12">
-                <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4">
-                    <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#564240]">
-                        <span className="h-2 w-2 rounded-full bg-[#500606]" />
-                        Archivo cinematográfico · Granada
-                    </div>
-
-                    <span className="hidden text-[10px] uppercase tracking-widest text-[#805603] sm:block">
-                        Memoria · Patrimonio · Ciudad
-                    </span>
-                </div>
-            </div>
 
             {/* MAPA */}
             <section
@@ -760,75 +760,6 @@ export default function CinesConHistoriaPage() {
                             </div>
                         </div>
                     </article>
-                </div>
-            </section>
-
-            {/* ARCHIVO CIUDADANO */}
-            <section className="px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
-                <div className="mx-auto max-w-[1440px]">
-                    <div className="relative overflow-hidden rounded-xl bg-[#500606] p-6 text-[#FEF9EE] sm:p-10 lg:p-14">
-                        <Film
-                            className="pointer-events-none absolute -bottom-12 -right-8 opacity-10"
-                            size={240}
-                        />
-
-                        <div className="relative z-10 grid gap-8 lg:grid-cols-12 lg:items-center">
-                            <div className="lg:col-span-8">
-                                <div className="mb-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#F6BD67]">
-                                    <Heart size={16} />
-                                    Archivo abierto
-                                </div>
-
-                                <h2 className="max-w-3xl font-serif text-3xl leading-tight sm:text-4xl">
-                                    ¿Conservas una fotografía, una entrada o un recuerdo del cine?
-                                </h2>
-
-                                <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#FEF9EE]/80 sm:text-base">
-                                    Queremos recuperar la memoria cinematográfica de Granada
-                                    a través de las personas que la vivieron. Tu recuerdo
-                                    puede ayudar a reconstruir la historia de nuestros barrios.
-                                </p>
-                            </div>
-
-                            <div className="lg:col-span-4">
-                                <Link
-                                    href="/contacto"
-                                    className="flex items-center justify-center gap-2 rounded bg-[#FEF9EE] px-5 py-4 text-center text-xs font-semibold uppercase tracking-wider text-[#500606] transition hover:bg-[#F6BD67]"
-                                >
-                                    Aportar un recuerdo
-                                    <ArrowRight size={16} />
-                                </Link>
-
-                                <p className="mt-3 text-center text-xs text-[#FEF9EE]/60">
-                                    Fotografías · Entradas · Testimonios
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* CTA FINAL */}
-            <section className="border-t border-[#500606]/10 bg-[#F8F3E8] px-5 py-12 text-center sm:px-8">
-                <div className="mx-auto max-w-3xl">
-                    <Landmark className="mx-auto mb-4 text-[#805603]" size={28} />
-
-                    <h2 className="font-serif text-2xl text-[#500606] sm:text-3xl">
-                        El cine también forma parte de la historia de nuestros barrios.
-                    </h2>
-
-                    <p className="mt-4 text-sm leading-relaxed text-[#564240]">
-                        Descubre el proyecto y acompáñanos en la recuperación de
-                        la memoria cinematográfica de Granada.
-                    </p>
-
-                    <Link
-                        href="/quienes-somos"
-                        className="mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#500606] hover:text-[#805603]"
-                    >
-                        Conoce el proyecto
-                        <ArrowRight size={16} />
-                    </Link>
                 </div>
             </section>
         </main>
