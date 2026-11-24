@@ -164,49 +164,64 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PRESENTACIÓN */}
-      <section
-        id="proyecto"
-        className="border-y border-[#E7E2D7] bg-[#F2EDE2] px-5 py-16 sm:px-8 sm:py-20 lg:px-12"
+     
+{/* PRESENTACIÓN */}
+<section
+  id="proyecto"
+  className="border-y border-[#E7E2D7] bg-[#F2EDE2] px-5 py-12 sm:px-8 sm:py-16 lg:px-12"
+>
+  <div className="mx-auto grid max-w-[1300px] items-center gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
+
+    {/* VÍDEO */}
+    <div className="relative aspect-video w-full overflow-hidden bg-[#2A2420]">
+      <video
+        className="h-full w-full object-cover"
+        controls
+        playsInline
+        preload="metadata"
       >
-        <div className="mx-auto grid max-w-[1200px] gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-5">
-            <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#805603]">
-              Una iniciativa cultural
-            </span>
+        <source src="/videos/presentacion.mp4" type="video/mp4" />
+        Tu navegador no admite la reproducción de vídeo.
+      </video>
+    </div>
 
-            <h2 className="mt-4 font-serif text-4xl leading-tight text-[#500606] sm:text-5xl">
-              Cada barrio tiene una historia que merece ser contada.
-            </h2>
-          </div>
+    {/* TEXTO */}
+    <div>
 
-          <div className="lg:col-span-7">
-            <p className="text-base leading-8 text-[#564240]">
-              Cada barrio tuvo su cine y una historia detrás de ellos.
-              Hemos preguntado a vecinos su experiencia en los antiguos cines de barrio, 
-              sus testimonios nostálgicos no dejan indiferente a nadie. 
-            </p>
 
-            <p className="mt-5 text-base leading-8 text-[#564240]">
-              Cine 4:3 nace con la voluntad de
-              recuperar esa memoria cinematográfica y acercarla a
-              nuevas generaciones, conectando patrimonio, cultura y
-              participación ciudadana.
-            </p>
+      <h2 className="mt-4 font-serif text-4xl leading-tight text-[#500606] sm:text-5xl">
+        Cada barrio tuvo su cine y una historia detrás de ellos.
+      </h2>
 
-            <Link
-              href="/quienes-somos"
-              className="mt-7 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.13em] text-[#500606] transition-colors hover:text-[#805603]"
-            >
-              Más sobre nosotros
-              <ArrowRight size={17} />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <div className="mt-6">
+        <p className="text-base leading-8 text-[#564240]">
+          Hemos preguntado a vecinos por sus experiencias en los antiguos
+          cines de barrio. Sus testimonios nostálgicos no dejan indiferente
+          a nadie.
+        </p>
+
+        <p className="mt-4 text-base leading-8 text-[#564240]">
+          Cine 4:3 nace con la voluntad de recuperar esa memoria
+          cinematográfica y acercarla a nuevas generaciones, conectando
+          patrimonio, cultura y participación ciudadana.
+        </p>
+      </div>
+
+      <Link
+        href="/quienes-somos"
+        className="mt-6 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.13em] text-[#500606] transition-colors hover:text-[#805603]"
+      >
+        Más sobre nosotros
+        <ArrowRight size={17} />
+      </Link>
+    </div>
+
+  </div>
+</section>
+
 
       {/* CINES CON HISTORIA */}
-      <section className="bg-[#F2EDE2] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
+      <section className="bg-[#FEF9EE] px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
         <div className="mx-auto grid max-w-[1440px] items-center gap-10 lg:grid-cols-2">
           <div className="relative overflow-hidden rounded-lg">
             <img
@@ -234,7 +249,7 @@ export default function Home() {
             </span>
 
             <h2 className="mt-4 font-serif text-4xl leading-tight text-[#500606] sm:text-5xl">
-              Detrás de cada fachada, una memoria.
+              Detrás de cada fachada, una historia.
             </h2>
 
             <p className="mt-6 text-base leading-8 text-[#564240]">
@@ -266,7 +281,7 @@ export default function Home() {
 {/* PARTICIPA */}
 <section
   id="participa"
-  className="px-5 py-20 sm:px-8 lg:px-12 lg:py-24"
+  className="bg-[#F2EDE2] px-5 py-20 sm:px-8 lg:px-12 lg:py-24"
 >
   <div className="mx-auto grid max-w-[1200px] items-center gap-10 lg:grid-cols-12 lg:gap-12">
 

@@ -161,53 +161,52 @@ export default function CarteleraPage() {
             </p>
           </div>
 
-          <div className="grid items-end gap-10 md:grid-cols-[1.4fr_0.6fr]">
+          <div className="grid items-end gap-6 md:grid-cols-[1.4fr_0.6fr]">
 
-            <div>
-              <h1 className="max-w-4xl font-serif text-5xl leading-[1.05] tracking-tight text-[#500606] md:text-7xl lg:text-8xl">
-                El cine vuelve
-                <br />
-                a la <span className="italic">pantalla.</span>
-              </h1>
+          <div>
+            <h1 className="max-w-4xl font-serif text-5xl leading-[1.05] tracking-tight text-[#500606] md:text-7xl lg:text-8xl">
+              El cine vuelve
+              <br />
+              a la <span className="italic">pantalla.</span>
+            </h1>
 
-              <p className="mt-8 max-w-xl text-base leading-relaxed text-[#564240] md:text-lg">
-                Una selección de películas para reencontrarnos con las
-                historias, los espacios y la experiencia compartida de
-                disfrutar del cine.
-              </p>
-            </div>
-
-            <div className="border-l border-[#DCCFBE] pl-6 md:mb-2">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#805603]">
-                Nuestra propuesta
-              </p>
-
-              <p className="mt-4 font-serif text-2xl leading-snug text-[#500606]">
-                Recuperar la magia de ver una película juntos.
-              </p>
-            </div>
-
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#564240] md:text-lg">
+              Una selección de películas para reencontrarnos con las
+              historias, los espacios y la experiencia compartida de
+              disfrutar del cine.
+            </p>
           </div>
+
+          <div className="border-l border-[#DCCFBE] pl-6 md:mb-2">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#805603]">
+              Nuestra propuesta
+            </p>
+
+            <p className="mt-4 font-serif text-2xl leading-snug text-[#500606]">
+              Recuperar la magia de ver una película juntos.
+            </p>
+          </div>
+        </div>
         </div>
       </section>
 
       {/* CARTELERA */}
-      <section className="bg-[#F2EDE2] py-16 md:py-24">
+      <section className="bg-[#F2EDE2] py-10 md:py-16">
 
-        <div className="mx-auto max-w-7xl px-6 md:px-12">
+    <div className="mx-auto max-w-7xl px-6 md:px-12">
 
-          <div className="mb-12 flex flex-col justify-between gap-5 border-b border-[#DCCFBE] pb-6 md:flex-row md:items-end">
+      <div className="mb-8 flex flex-col justify-between gap-4 border-b border-[#DCCFBE] pb-5 md:flex-row md:items-end">
 
-            <div>
-              <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#805603]">
-                Archivo cinematográfico
-              </p>
+        <div>
+          <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#805603]">
+            Archivo cinematográfico
+          </p>
 
-              <h2 className="font-serif text-3xl text-[#500606] md:text-4xl">
-                Películas destacadas
-              </h2>
-            </div>
-          </div>
+          <h2 className="font-serif text-3xl text-[#500606] md:text-4xl">
+            Películas destacadas
+          </h2>
+        </div>
+      </div>
 
           {/* TARJETAS DE PELÍCULAS */}
           <div className="grid grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
@@ -268,33 +267,6 @@ export default function CarteleraPage() {
         </div>
       </section>
 
-      {/* CIERRE */}
-      <section className="bg-[#FEF9EE] px-6 py-20 md:px-12 md:py-28">
-
-        <div className="mx-auto max-w-4xl text-center">
-
-          <span className="mx-auto mb-8 block h-px w-12 bg-[#805603]" />
-
-          <p className="mb-6 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#805603]">
-            Cine 4:3
-          </p>
-
-          <h2 className="font-serif text-4xl leading-tight text-[#500606] md:text-6xl">
-            El cine no solo se ve.
-            <br />
-            <span className="italic">Se comparte.</span>
-          </h2>
-
-          <p className="mx-auto mt-8 max-w-xl text-sm leading-7 text-[#564240]">
-            Queremos que las salas vuelvan a ser lugares de encuentro,
-            memoria y cultura. Porque cada película puede convertirse
-            en una historia compartida.
-          </p>
-
-        </div>
-
-      </section>
-
-    </main>
+         </main>
   );
 }

@@ -135,145 +135,101 @@ export default function QuienesSomosPage() {
             </p>
           </div>
 
-          {/* TARJETAS DEL EQUIPO */}
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {/* TARJETAS DEL EQUIPO */}
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
-            {/* INTEGRANTE 01 */}
-            <article className="group flex min-h-[300px] flex-col border border-[#E4D9C8] bg-[#FEF9EE] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#805603] md:p-8">
-
-              <div className="mb-10 flex items-start justify-between">
-                <span className="font-serif text-5xl italic text-[#DCCFBE] transition-colors group-hover:text-[#805603]">
-                  01
-                </span>
-
-                <span className="h-9 w-9 rounded-full border border-[#DCCFBE] transition-colors group-hover:border-[#805603]" />
-              </div>
-
-              <div className="mt-auto">
-                <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#805603]">
-                  Coordinación
-                </span>
-
-                <h3 className="mt-3 font-serif text-2xl text-[#500606]">
-                  Natalia Moncada Ocaña
-                </h3>
-
-                <p className="mt-3 text-sm leading-6 text-[#564240]">
-                  Descripción breve sobre su papel dentro del proyecto y sus
-                  principales responsabilidades.
-                </p>
-              </div>
-            </article>
-
-            {/* INTEGRANTE 02 */}
-            <article className="group flex min-h-[300px] flex-col border border-[#E4D9C8] bg-[#FEF9EE] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#805603] md:p-8">
-
-              <div className="mb-10 flex items-start justify-between">
-                <span className="font-serif text-5xl italic text-[#DCCFBE] transition-colors group-hover:text-[#805603]">
-                  02
-                </span>
-
-                <span className="h-9 w-9 rounded-full border border-[#DCCFBE] transition-colors group-hover:border-[#805603]" />
-              </div>
-
-              <div className="mt-auto">
-                <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#805603]">
-                  Investigación
-                </span>
-
-                <h3 className="mt-3 font-serif text-2xl text-[#500606]">
-                  Ángel Romero Capitán 
-                </h3>
-
-                <p className="mt-3 text-sm leading-6 text-[#564240]">
-                  Descripción breve sobre su papel dentro del proyecto y sus
-                  principales responsabilidades.
-                </p>
-              </div>
-            </article>
-
-            {/* INTEGRANTE 03 */}
-            <article className="group flex min-h-[300px] flex-col border border-[#E4D9C8] bg-[#FEF9EE] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#805603] md:p-8">
-
-              <div className="mb-10 flex items-start justify-between">
-                <span className="font-serif text-5xl italic text-[#DCCFBE] transition-colors group-hover:text-[#805603]">
-                  03
-                </span>
-
-                <span className="h-9 w-9 rounded-full border border-[#DCCFBE] transition-colors group-hover:border-[#805603]" />
-              </div>
-
-              <div className="mt-auto">
-                <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#805603]">
-                  Comunicación
-                </span>
-
-                <h3 className="mt-3 font-serif text-2xl text-[#500606]">
-                  Isaac Sánchez Cañadas
-                </h3>
-
-                <p className="mt-3 text-sm leading-6 text-[#564240]">
-                  Descripción breve sobre su papel dentro del proyecto y sus
-                  principales responsabilidades.
-                </p>
-              </div>
-            </article>
-
-            {/* INTEGRANTE 04 */}
-            <article className="group flex min-h-[300px] flex-col border border-[#E4D9C8] bg-[#FEF9EE] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#805603] md:p-8">
-
-              <div className="mb-10 flex items-start justify-between">
-                <span className="font-serif text-5xl italic text-[#DCCFBE] transition-colors group-hover:text-[#805603]">
-                  04
-                </span>
-
-                <span className="h-9 w-9 rounded-full border border-[#DCCFBE] transition-colors group-hover:border-[#805603]" />
-              </div>
-
-              <div className="mt-auto">
-                <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#805603]">
-                  Diseño y creatividad
-                </span>
-
-                <h3 className="mt-3 font-serif text-2xl text-[#500606]">
-                  Yeray Sierra Guerrero
-                </h3>
-
-                <p className="mt-3 text-sm leading-6 text-[#564240]">
-                  Descripción breve sobre su papel dentro del proyecto y sus
-                  principales responsabilidades.
-                </p>
-              </div>
-            </article>
-
-            {/* INTEGRANTE 05 */}
-            <article className="group flex min-h-[300px] flex-col border border-[#E4D9C8] bg-[#FEF9EE] p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[#805603] md:p-8">
-
-              <div className="mb-10 flex items-start justify-between">
-                <span className="font-serif text-5xl italic text-[#DCCFBE] transition-colors group-hover:text-[#805603]">
-                  05
-                </span>
-
-                <span className="h-9 w-9 rounded-full border border-[#DCCFBE] transition-colors group-hover:border-[#805603]" />
-              </div>
-
-              <div className="mt-auto">
-                <span className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#805603]">
-                  Producción y gestión
-                </span>
-
-                <h3 className="mt-3 font-serif text-2xl text-[#500606]">
-                  Karla Sierra Santamaria
-                </h3>
-
-                <p className="mt-3 text-sm leading-6 text-[#564240]">
-                  Descripción breve sobre su papel dentro del proyecto y sus
-                  principales responsabilidades.
-                </p>
-              </div>
-            </article>
-
+        {/* INTEGRANTE 01 */}
+        <article className="group flex min-h-[210px] flex-col border border-[#E4D9C8] bg-[#FEF9EE] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#805603] md:p-7">
+          <div className="mb-3 flex items-start justify-between">
+            <span className="font-serif text-4xl italic text-[#DCCFBE] transition-colors group-hover:text-[#805603]">
+              01
+            </span>
+            <span className="h-8 w-8 rounded-full border border-[#DCCFBE] transition-colors group-hover:border-[#805603]" />
           </div>
+          <div className="mt-auto">
+            <span className="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#805603]">
+              Estudiante del Grado en Finanzas y Contabilidad
+            </span>
+            <h3 className="mt-2 font-serif text-xl text-[#500606]">
+              Natalia Moncada Ocaña
+            </h3>
+          </div>
+        </article>
+
+        {/* INTEGRANTE 02 */}
+        <article className="group flex min-h-[210px] flex-col border border-[#E4D9C8] bg-[#FEF9EE] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#805603] md:p-7">
+          <div className="mb-3 flex items-start justify-between">
+            <span className="font-serif text-4xl italic text-[#DCCFBE] transition-colors group-hover:text-[#805603]">
+              02
+            </span>
+            <span className="h-8 w-8 rounded-full border border-[#DCCFBE] transition-colors group-hover:border-[#805603]" />
+          </div>
+          <div className="mt-auto">
+            <span className="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#805603]">
+              Estudiante del Grado en Turismo
+            </span>
+            <h3 className="mt-2 font-serif text-xl text-[#500606]">
+              Ángel Romero Capitán 
+            </h3>
+          </div>
+        </article>
+
+        {/* INTEGRANTE 03 */}
+        <article className="group flex min-h-[210px] flex-col border border-[#E4D9C8] bg-[#FEF9EE] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#805603] md:p-7">
+          <div className="mb-3 flex items-start justify-between">
+            <span className="font-serif text-4xl italic text-[#DCCFBE] transition-colors group-hover:text-[#805603]">
+              03
+            </span>
+            <span className="h-8 w-8 rounded-full border border-[#DCCFBE] transition-colors group-hover:border-[#805603]" />
+          </div>
+          <div className="mt-auto">
+            <span className="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#805603]">
+              Estudiante del Grado en Finanzas y Contabilidad
+            </span>
+            <h3 className="mt-2 font-serif text-xl text-[#500606]">
+              Isaac Sánchez Cañadas
+            </h3>
+          </div>
+        </article>
+
+        {/* INTEGRANTE 04 */}
+        <article className="group flex min-h-[210px] flex-col border border-[#E4D9C8] bg-[#FEF9EE] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#805603] md:p-7">
+          <div className="mb-3 flex items-start justify-between">
+            <span className="font-serif text-4xl italic text-[#DCCFBE] transition-colors group-hover:text-[#805603]">
+              04
+            </span>
+            <span className="h-8 w-8 rounded-full border border-[#DCCFBE] transition-colors group-hover:border-[#805603]" />
+          </div>
+          <div className="mt-auto">
+            <span className="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#805603]">
+              Estudiante del Grado en Turismo
+            </span>
+            <h3 className="mt-2 font-serif text-xl text-[#500606]">
+              Yeray Sierra Guerrero
+            </h3>
+          </div>
+        </article>
+
+        {/* INTEGRANTE 05 */}
+        <article className="group flex min-h-[210px] flex-col border border-[#E4D9C8] bg-[#FEF9EE] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#805603] md:p-7">
+          <div className="mb-3 flex items-start justify-between">
+            <span className="font-serif text-4xl italic text-[#DCCFBE] transition-colors group-hover:text-[#805603]">
+              05
+            </span>
+            <span className="h-8 w-8 rounded-full border border-[#DCCFBE] transition-colors group-hover:border-[#805603]" />
+          </div>
+          <div className="mt-auto">
+            <span className="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-[#805603]">
+              Estudiante del Grado en Turismo
+            </span>
+            <h3 className="mt-2 font-serif text-xl text-[#500606]">
+              Karla Sierra Santamaria
+            </h3>
+          </div>
+        </article>
+
+      </div>
+
         </div>
       </section>
 

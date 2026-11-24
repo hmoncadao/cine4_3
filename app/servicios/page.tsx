@@ -26,13 +26,13 @@ const services = [
     category: "MUNICIPIOS Y ESPACIOS PÚBLICOS",
     title: (
       <>
-        Paquete 1.
+        Paquete 1
         <br />
       </>
     ),
     description:
       "Pensado para programaciones periódicas (mensuales o quincenales) en plazas o casa de cultura. Paquete enfocado para ayuntamientos.",
-    image: "/images/servicio-cine-aire-libre.jpg",
+    image: "/images/paquete-1.547Z",
     imageAlt: "Proyección de cine al aire libre en una plaza",
     icon: Film,
     features: [
@@ -60,13 +60,13 @@ const services = [
 
     title: (
     <>
-      Paquete 2.
+      Paquete 2
       <br />
     </>
   ),
     description:
       "Paquete para visitas organizadas en temporada escolar o campañas de mayores de la provincia. Pensado para diputación, colegios o asociaciones de mayores.",
-    image: "/images/servicio-memoria.jpg",
+    image: "/images/paquete-2.547Z",
     imageAlt: "Material cinematográfico antiguo y bobinas de película",
     icon: GraduationCap,
     features: [
@@ -89,13 +89,13 @@ const services = [
     category: "EMPRESAS, ENTIDADES Y COLECTIVOS",
     title: (
       <>
-        Paquete 3.
+        Paquete 3
         <br />
       </>
     ),
     description:
       "Diseñado espacialmente para empresas que celebran aniversarios o eventos de marcas que tienen lugar en espacios privados.",
-    image: "/images/servicio-eventos.jpg",
+    image: "/images/paquete-3.547Z",
     imageAlt: "Evento cinematográfico al aire libre con ambiente acogedor",
     icon: Building2,
     features: [
@@ -164,6 +164,64 @@ export default function ServiciosPage() {
 
   return (
     <div className="w-full bg-[#FEF9EE] text-[#1D1C15]">
+
+
+{/* SECCIÓN 1: CABECERA EDITORIAL */}
+<section className="bg-[#F8F3E8] px-5 py-16 md:px-10 lg:px-16 lg:py-24">
+  <div className="mx-auto max-w-[1440px]">
+
+
+
+    {/* TEXTO E IMAGEN */}
+    <div className="grid items-center gap-12 md:grid-cols-[1.15fr_0.85fr] lg:gap-20">
+
+      {/* TEXTO A LA IZQUIERDA */}
+      <div className="flex flex-col items-start py-4 md:py-8">
+        <span className="mb-6 block text-xs font-semibold uppercase tracking-[0.18em] text-[#805603]">
+          EL CINE COMO PUNTO DE ENCUENTRO
+        </span>
+
+        <h1 className="max-w-3xl font-serif text-5xl font-normal leading-[1.08] tracking-tight text-[#2A2420] md:text-6xl lg:text-7xl">
+          Llevamos la magia del cine a cada rincón.
+        </h1>
+
+        <p className="mt-8 max-w-lg text-base leading-8 text-[#564240]">
+          Los códigos QR estarán en los sitios que antiguamente fueron un cine de barrio. 
+          En éstos encontrarás vídeos nostálgicos de personas que en algún momento acudieron a alguno de estos cines y fotos de cómo era antiguamente el edificio.
+
+        </p>
+
+        <Link
+          href="#servicios"
+          className="mt-7 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#500606] transition-colors hover:text-[#805603]"
+        >
+          DESCUBRE LO QUE HACEMOS
+          <ArrowRight size={16} />
+        </Link>
+      </div>
+
+      {/* IMAGEN VERTICAL A LA DERECHA */}
+      <div className="relative mx-auto w-full max-w-[460px] md:ml-auto">
+        <div className="absolute -right-3 -top-3 h-full w-full border border-[#DCC0BD]" />
+
+        <div className="group relative aspect-[4/5] w-full overflow-hidden bg-[#2A2420]">
+          <img
+            src="/images/qr.png"
+            alt="Una proyección cinematográfica al aire libre"
+            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+          />
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
       {/* SECCIÓN 2: SERVICIOS PRINCIPALES */}
       <section
         id="servicios"
@@ -201,7 +259,7 @@ export default function ServiciosPage() {
                     <img
                       src={service.image}
                       alt={service.imageAlt}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="h-full w-full object-cover object-[center_10%] transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute left-4 top-4 rounded-sm bg-[#FEF9EE]/95 px-3 py-2 text-[10px] font-semibold tracking-widest text-[#500606]">
                       {service.number}
