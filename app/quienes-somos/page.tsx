@@ -43,23 +43,6 @@ export default function QuienesSomosPage() {
   return (
     <main className="min-h-screen bg-[#FEF9EE] text-[#2A2420]">
 
-      {/* CABECERA EDITORIAL */}
-      <section className="bg-[#F2EDE2] px-6 py-4 md:px-12">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#564240] sm:flex-row sm:items-center">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="text-[#500606]">Cine 4:3</span>
-            <span className="text-[#C9B9A5]">•</span>
-            <span>Quiénes somos</span>
-          </div>
-
-          <div className="flex items-center gap-3 text-[#805603]">
-            <span>Memoria cinematográfica</span>
-            <span>•</span>
-            <span>Granada</span>
-          </div>
-        </div>
-      </section>
-
       {/* HERO */}
       <section className="px-6 py-20 md:px-12 md:py-32">
         <div className="mx-auto max-w-7xl">

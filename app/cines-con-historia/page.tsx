@@ -35,9 +35,10 @@ type Cinema = {
     };
 };
 
+
 const CinemaMap = dynamic(
-    () => import("../components/CinemaMap"),
-    { ssr: false }
+  () => import("../components/CinemaMap"),
+  { ssr: false }
 );
 
 const cinemas: Cinema[] = [
@@ -446,20 +447,7 @@ export default function CinesConHistoriaPage() {
 
     return (
         <main className="bg-[#FEF9EE] text-[#2A2420]">
-            
-                        {/* FRANJA DE ARCHIVO */}
-            <div className="border-y border-[#500606]/10 bg-[#F8F3E8] px-5 py-3 sm:px-8 lg:px-12">
-                <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4">
-                    <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#564240]">
-                        <span className="h-2 w-2 rounded-full bg-[#500606]" />
-                        Archivo cinematográfico · Granada
-                    </div>
-
-                    <span className="hidden text-[10px] uppercase tracking-widest text-[#805603] sm:block">
-                        Memoria · Patrimonio · Ciudad
-                    </span>
-                </div>
-            </div>
+           
             
             {/* CABECERA EDITORIAL */}
             <section className="bg-[#F2EDE2] px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
@@ -491,13 +479,7 @@ export default function CinesConHistoriaPage() {
                                     <ArrowRight size={16} />
                                 </a>
 
-                                <a
-                                    href="#archivo"
-                                    className="inline-flex items-center gap-2 rounded border border-[#500606]/20 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#500606] transition hover:bg-[#FEF9EE]"
-                                >
-                                    Consultar archivo
-                                </a>
-                            </div>
+                                </div>
                         </div>
 
                         <div className="lg:col-span-4">

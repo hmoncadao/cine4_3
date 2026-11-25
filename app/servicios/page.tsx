@@ -202,7 +202,7 @@ export default function ServiciosPage() {
 
       {/* IMAGEN VERTICAL A LA DERECHA */}
       <div className="relative mx-auto w-full max-w-[460px] md:ml-auto">
-        <div className="absolute -right-3 -top-3 h-full w-full border border-[#DCC0BD]" />
+        <div className="absolute -right-3 -top-3 h-full w-full border border-[#500606] bg-[#500606]" />
 
         <div className="group relative aspect-[4/5] w-full overflow-hidden bg-[#2A2420]">
           <img
