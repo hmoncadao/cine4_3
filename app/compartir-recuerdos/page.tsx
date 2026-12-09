@@ -439,22 +439,6 @@ export default function ArchivoAbiertoPage() {
           )}
         </div>
       </section>
-
-      {/* CIERRE */}
-      <section className="px-5 py-20 text-center md:px-10 md:py-28">
-        <div className="mx-auto max-w-3xl">
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#805603]">
-            Archivo de memoria colectiva
-          </span>
-          <h2 className="mt-5 font-['Bodoni_Moda'] text-4xl leading-tight text-[#500606] md:text-6xl">
-            Las historias no desaparecen mientras alguien las recuerde.
-          </h2>
-          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-[#564240]">
-            Revivir el barrio a través del cine también es escuchar a quienes
-            lo vivieron.
-          </p>
-        </div>
-      </section>
     </main>
   );
 }

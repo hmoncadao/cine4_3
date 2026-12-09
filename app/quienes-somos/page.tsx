@@ -82,7 +82,7 @@ export default function QuienesSomosPage() {
                 </Link>
 
                 <Link
-                  href="/archivo-abierto"
+                  href="/compartir-recuerdos"
                   className="inline-flex items-center gap-3 border border-[#D9CBB9] px-7 py-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#500606] transition-colors hover:border-[#500606]"
                 >
                   Compartir un recuerdo
@@ -216,6 +216,11 @@ export default function QuienesSomosPage() {
         </div>
       </section>
 
+      
+
+
+
+      
       {/* LLAMAMIENTO AL ARCHIVO */}
       <section className="px-6 py-10 md:px-12 md:py-16">
         <div className="relative mx-auto max-w-7xl overflow-hidden bg-[#500606] px-7 py-14 text-white md:px-14 md:py-20">
@@ -245,7 +250,7 @@ export default function QuienesSomosPage() {
 
             <div className="lg:col-span-4">
               <Link
-                href="/archivo-abierto"
+                href="/compartir-recuerdos"
                 className="group flex w-full items-center justify-between bg-[#FEF9EE] px-6 py-5 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#500606] transition-colors hover:bg-[#F2EDE2]"
               >
                 Compartir mi recuerdo
@@ -259,6 +264,9 @@ export default function QuienesSomosPage() {
           </div>
         </div>
       </section>
+
+      
+
 
       {/* FORMULARIO DE CONTACTO */}
       <section id="contacto" className="bg-[#F2EDE2] px-6 py-20 md:px-12 md:py-28">
@@ -502,6 +510,87 @@ export default function QuienesSomosPage() {
                 </form>
               )}
 
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+            {/* CONTACTO POR REDES SOCIALES Y CORREO */}
+      <section className="bg-[#FEF9EE] px-6 py-16 md:px-12 md:py-20">
+        <div className="mx-auto max-w-7xl">
+
+          <div className="mb-10">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#805603]">
+              Seguimos en contacto
+            </span>
+            <h2 className="mt-4 font-serif text-4xl text-[#500606] md:text-5xl">
+              También puedes encontrarnos aquí.
+            </h2>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2">
+
+            {/* REDES SOCIALES */}
+            <div className="flex flex-col justify-between border border-[#E4D9C8] bg-[#F2EDE2] p-7 md:p-10">
+              <div>
+                <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-[#500606] text-[#FEF9EE]">
+                  <MessageCircle size={22} />
+                </div>
+
+                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#805603]">
+                  Contacto por redes sociales
+                </span>
+
+                <h3 className="mt-3 font-serif text-3xl text-[#500606]">
+                  Síguenos en Instagram.
+                </h3>
+
+                <p className="mt-4 max-w-md text-sm leading-7 text-[#564240]">
+                  Descubre nuestras novedades, actividades y propuestas.
+                  Nos encantará mantener el contacto contigo.
+                </p>
+              </div>
+
+              <a
+                href="https://www.instagram.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex w-fit items-center gap-3 border-b border-[#500606] pb-2 text-xs font-semibold uppercase tracking-widest text-[#500606] transition-colors hover:text-[#805603] hover:border-[#805603]"
+              >
+                cine4tercios
+                <ArrowRight size={16} />
+              </a>
+            </div>
+
+            {/* CORREO ELECTRÓNICO */}
+            <div className="flex flex-col justify-between border border-[#E4D9C8] bg-[#F2EDE2] p-7 md:p-10">
+              <div>
+                <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-[#500606] text-[#FEF9EE]">
+                  <Mail size={22} />
+                </div>
+
+                <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#805603]">
+                  Contacto por correo
+                </span>
+
+                <h3 className="mt-3 font-serif text-3xl text-[#500606]">
+                  Escríbenos directamente.
+                </h3>
+
+                <p className="mt-4 max-w-md text-sm leading-7 text-[#564240]">
+                  ¿Tienes alguna pregunta, propuesta o idea para colaborar?
+                  Puedes ponerte en contacto con nosotros por email.
+                </p>
+              </div>
+
+              <a
+                href="mailto:cinecuatrotercios@gmail.com"
+                className="mt-8 inline-flex w-fit items-center gap-3 border-b border-[#500606] pb-2 text-xs font-semibold uppercase tracking-widest text-[#500606] transition-colors hover:text-[#805603] hover:border-[#805603]"
+              >
+                cinecuatrotercios@gmail.com
+                <ArrowRight size={16} />
+              </a>
             </div>
 
           </div>

@@ -152,7 +152,7 @@ export default function CarteleraPage() {
 
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-[#E7DED0]">
-        <div className="mx-auto max-w-7xl px-6 py-20 md:px-12 md:py-28">
+        <div className="mx-auto max-w-7xl px-6 py-10 md:px-12 md:py-14">
 
           <div className="mb-8 flex items-center gap-3">
             <span className="h-px w-10 bg-[#805603]" />
