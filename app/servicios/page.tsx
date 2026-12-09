@@ -218,10 +218,6 @@ export default function ServiciosPage() {
 </section>
 
 
-
-
-
-
       {/* SECCIÓN 2: SERVICIOS PRINCIPALES */}
       <section
         id="servicios"
@@ -300,7 +296,7 @@ export default function ServiciosPage() {
                       ))}
                     </div>
                     
-                  
+          
 
                   {/* DESPLEGABLE INDEPENDIENTE */}
                   <button
@@ -359,6 +355,50 @@ export default function ServiciosPage() {
         </div>
 
       </section>
+
+
+      {/* SECCIÓN 3: CONTRATACIÓN */}
+      <section className="relative overflow-hidden bg-[#500606] px-5 py-16 text-[#FEF9EE] sm:px-8 md:py-20 lg:px-16">
+        <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border border-[#F6BD67]/20" />
+        <div className="pointer-events-none absolute -right-10 -top-14 h-52 w-52 rounded-full border border-[#F6BD67]/20" />
+
+        <div className="relative mx-auto grid max-w-[1440px] items-center gap-10 md:grid-cols-[1fr_auto] md:gap-16">
+          <div className="max-w-3xl">
+            <span className="mb-5 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#F6BD67]">
+              <span className="h-px w-8 bg-[#F6BD67]" />
+              HAGAMOS ALGO JUNTOS
+            </span>
+
+            <h2 className="font-serif text-4xl leading-tight text-[#FEF9EE] sm:text-5xl lg:text-6xl">
+              ¿Tienes interés en alguno de nuestros 
+              <span className="italic text-[#F6BD67]"> paquetes?</span>
+            </h2>
+
+            <p className="mt-6 max-w-2xl text-sm leading-7 text-[#F5E9DD]/85 sm:text-base">
+              Envianos tu idea y nos pondremos en contacto contigo para adaptar el paquete que mejor se adapte a tus necesidades.
+            </p>
+          </div>
+
+          <div className="flex flex-col items-start gap-4 md:items-center">
+            <Link
+              href="/quienes-somos#contacto"
+              className="group inline-flex items-center gap-4 rounded-full bg-[#F6BD67] px-7 py-4 text-xs font-bold uppercase tracking-[0.13em] text-[#500606] transition-all duration-300 hover:bg-[#FEF9EE] hover:shadow-xl"
+            >
+              Contratar un servicio
+              <ArrowRight
+                size={17}
+                className="transition-transform duration-300 group-hover:translate-x-1"
+              />
+            </Link>
+
+            <span className="text-center text-[10px] uppercase tracking-[0.14em] text-[#F5E9DD]/65">
+              Cuéntanos tu idea sin compromiso
+            </span>
+          </div>
+        </div>
+      </section>
+
+
 
     
     </div>
